@@ -52,29 +52,46 @@ export default function Skills() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Header entrance
       gsap.fromTo(
         '.skills-header',
-        { opacity: 0, x: -40 },
+        { opacity: 0, x: -50 },
         {
           opacity: 1,
           x: 0,
-          duration: 0.8,
+          duration: 0.9,
+          ease: 'power3.out',
           scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
         }
       )
+
+      // Cards staggered fly-in with subtle 3D perspective rotation
       gsap.fromTo(
         '.skill-matrix-card',
-        { opacity: 0, y: 40, scale: 0.96 },
+        { opacity: 0, y: 70, scale: 0.9, rotateX: 10 },
         {
           opacity: 1,
           y: 0,
           scale: 1,
-          duration: 0.7,
-          stagger: 0.18,
-          ease: 'power3.out',
+          rotateX: 0,
+          duration: 0.8,
+          stagger: 0.2,
+          ease: 'power4.out',
           scrollTrigger: { trigger: '.skills-grid', start: 'top 75%' },
         }
       )
+
+      // Parallax stagger: cards move slightly relative to each other on scroll
+      gsap.to('.skill-matrix-card:nth-child(2)', {
+        y: -30,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      })
     }, containerRef)
 
     return () => ctx.revert()
@@ -105,20 +122,20 @@ export default function Skills() {
           </p>
         </div>
 
-        {/* 3-Column Solid Matte Bento with Rounded Cards */}
+        {/* 3-Column Solid Matte Bento with Parallax Lift */}
         <div className="skills-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
           {SKILL_MATRIX.map((group) => {
             const Icon = group.icon
             return (
               <div
                 key={group.category}
-                className="skill-matrix-card matte-panel p-7 flex flex-col justify-between text-left group"
+                className="skill-matrix-card matte-panel p-7 flex flex-col justify-between text-left group will-change-transform"
               >
                 <div>
                   <div className="flex items-center justify-between pb-4 mb-6 border-b border-border font-mono text-xs">
                     <span className="text-txt-primary font-semibold tracking-wider flex items-center gap-2.5">
                       <div
-                        className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110"
+                        className="w-8 h-8 rounded-lg flex items-center justify-center transition-all group-hover:scale-110 group-hover:rotate-6"
                         style={{ backgroundColor: `${group.accent}20` }}
                       >
                         <Icon className="w-4 h-4" style={{ color: group.accent }} />
@@ -143,7 +160,7 @@ export default function Skills() {
                           <span className="text-txt-primary font-bold group-hover/item:text-rust transition-colors">
                             {item.name}
                           </span>
-                          <span className="text-[10px] text-txt-muted tracking-wider bg-surface px-2 py-0.5 rounded-md">
+                          <span className="text-[10px] text-txt-muted tracking-wider bg-surface px-2 py-0.5 rounded-md group-hover/item:bg-rust/20 group-hover/item:text-rust transition-colors">
                             {item.level}
                           </span>
                         </div>

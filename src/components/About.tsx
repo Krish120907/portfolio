@@ -7,31 +7,77 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function About() {
   const containerRef = useRef<HTMLDivElement>(null)
+  const mainCardRef = useRef<HTMLDivElement>(null)
+  const sideColRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      // Header fly in
       gsap.fromTo(
         '.about-header',
-        { opacity: 0, y: 30 },
+        { opacity: 0, x: -60 },
         {
           opacity: 1,
-          y: 0,
-          duration: 0.8,
-          scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
-        }
-      )
-      gsap.fromTo(
-        '.about-block',
-        { opacity: 0, y: 50 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.15,
+          x: 0,
+          duration: 0.9,
           ease: 'power3.out',
-          scrollTrigger: { trigger: '.about-grid', start: 'top 75%' },
+          scrollTrigger: { trigger: containerRef.current, start: 'top 85%' },
         }
       )
+
+      // Main Card and Side Column fly inward from opposite directions
+      gsap.fromTo(
+        mainCardRef.current,
+        { opacity: 0, x: -80, rotateY: 5 },
+        {
+          opacity: 1,
+          x: 0,
+          rotateY: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: containerRef.current, start: 'top 75%' },
+        }
+      )
+
+      gsap.fromTo(
+        sideColRef.current,
+        { opacity: 0, x: 80, rotateY: -5 },
+        {
+          opacity: 1,
+          x: 0,
+          rotateY: 0,
+          duration: 1,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: containerRef.current, start: 'top 75%' },
+        }
+      )
+
+      // Stagger chips inside main card
+      gsap.fromTo(
+        '.fact-badge',
+        { opacity: 0, scale: 0.7, y: 20 },
+        {
+          opacity: 1,
+          scale: 1,
+          y: 0,
+          duration: 0.5,
+          stagger: 0.1,
+          ease: 'back.out(2)',
+          scrollTrigger: { trigger: mainCardRef.current, start: 'top 70%' },
+        }
+      )
+
+      // Subtle parallax exit shift as you scroll past
+      gsap.to(mainCardRef.current, {
+        y: -40,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'center center',
+          end: 'bottom top',
+          scrub: 1.5,
+        },
+      })
     }, containerRef)
 
     return () => ctx.revert()
@@ -59,10 +105,13 @@ export default function About() {
           </h2>
         </div>
 
-        {/* Asymmetrical Bento Layout */}
+        {/* Asymmetrical Bento Layout with Opposite Flight Entrances */}
         <div className="about-grid grid lg:grid-cols-12 gap-8 items-start">
-          {/* Main Dossier (8 cols) */}
-          <div className="about-block lg:col-span-8 matte-panel p-8 sm:p-10 flex flex-col gap-6 text-left">
+          {/* Main Dossier (8 cols) - Flies in from Left */}
+          <div
+            ref={mainCardRef}
+            className="lg:col-span-8 matte-panel p-8 sm:p-10 flex flex-col gap-6 text-left will-change-transform"
+          >
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted">
               <span>Core Philosophy & Objectives</span>
               <span className="px-3 py-1 bg-surface rounded-full">Pune, India</span>
@@ -83,28 +132,28 @@ export default function About() {
 
             {/* Quick Specs Footprint */}
             <div className="pt-6 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
+              <div className="fact-badge flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50 hover:border-rust transition-colors">
                 <MapPin className="w-4 h-4 text-rust flex-shrink-0" />
                 <div>
                   <span className="text-txt-muted block text-[10px]">Location</span>
                   <span className="text-txt-primary font-medium">Pune, MH</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
+              <div className="fact-badge flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50 hover:border-ochre transition-colors">
                 <GraduationCap className="w-4 h-4 text-ochre flex-shrink-0" />
                 <div>
                   <span className="text-txt-muted block text-[10px]">Degree</span>
                   <span className="text-txt-primary font-medium">B.Tech CSE</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
+              <div className="fact-badge flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50 hover:border-slate transition-colors">
                 <Building2 className="w-4 h-4 text-slate flex-shrink-0" />
                 <div>
                   <span className="text-txt-muted block text-[10px]">University</span>
                   <span className="text-txt-primary font-medium">SPPU</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
+              <div className="fact-badge flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50 hover:border-sage transition-colors">
                 <ShieldCheck className="w-4 h-4 text-sage flex-shrink-0" />
                 <div>
                   <span className="text-txt-muted block text-[10px]">Focus</span>
@@ -114,15 +163,15 @@ export default function About() {
             </div>
           </div>
 
-          {/* Side Info Cards (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col gap-6 text-left">
+          {/* Side Info Cards (4 cols) - Flies in from Right */}
+          <div ref={sideColRef} className="lg:col-span-4 flex flex-col gap-6 text-left will-change-transform">
             {/* Linus Quote Card */}
-            <div className="about-block matte-panel p-6 bg-surface border-l-4 border-l-rust">
+            <div className="matte-panel p-6 bg-surface border-l-4 border-l-rust group hover:border-rust transition-all">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-[11px] text-rust uppercase tracking-wider font-semibold">
                   Guiding Directive
                 </span>
-                <Quote className="w-4 h-4 text-rust" />
+                <Quote className="w-4 h-4 text-rust group-hover:rotate-12 transition-transform" />
               </div>
               <p className="font-display font-bold text-lg text-txt-primary italic mb-3">
                 “Given enough eyeballs, all bugs are shallow.”
@@ -131,20 +180,20 @@ export default function About() {
             </div>
 
             {/* Active Pursuits Card */}
-            <div className="about-block matte-panel p-6">
+            <div className="matte-panel p-6 group">
               <span className="font-mono text-[11px] text-ochre uppercase tracking-wider block mb-4 font-semibold">
                 Current Exploration
               </span>
               <ul className="space-y-3 font-mono text-xs text-txt-secondary">
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2.5 group-hover:translate-x-1 transition-transform">
                   <ChevronRight className="w-4 h-4 text-rust mt-0.5 flex-shrink-0" />
                   <span>Autonomous road anomaly classifiers on mobile NPU</span>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2.5 group-hover:translate-x-1 transition-transform delay-75">
                   <ChevronRight className="w-4 h-4 text-sage mt-0.5 flex-shrink-0" />
                   <span>Self-hosted LLMs using Ollama for document compliance</span>
                 </li>
-                <li className="flex items-start gap-2.5">
+                <li className="flex items-start gap-2.5 group-hover:translate-x-1 transition-transform delay-150">
                   <ChevronRight className="w-4 h-4 text-slate mt-0.5 flex-shrink-0" />
                   <span>High-concurrency web protocols & low-latency APIs</span>
                 </li>

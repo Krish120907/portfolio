@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowDown, ArrowUpRight, Cpu, Activity, Award, Sparkles } from 'lucide-react'
 import { GithubIcon } from './icons/BrandIcons'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const ROLES = [
   'ENGINEERING SYSTEMS & DISTRIBUTED WORKFLOWS',
@@ -14,6 +17,7 @@ export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null)
   const leftColRef = useRef<HTMLDivElement>(null)
   const rightColRef = useRef<HTMLDivElement>(null)
+  const telemetryCardRef = useRef<HTMLDivElement>(null)
   const [roleIndex, setRoleIndex] = useState(0)
   const [typedText, setTypedText] = useState('')
   const [deleting, setDeleting] = useState(false)
@@ -43,20 +47,62 @@ export default function Hero() {
     return () => clearTimeout(timeout)
   }, [typedText, deleting, roleIndex])
 
-  // GSAP Entrance
+  // GSAP Entrance & Scroll-driven section fly morph
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
 
-      tl.fromTo('.hero-tag', { opacity: 0, scale: 0.9, y: -20 }, { opacity: 1, scale: 1, y: 0, duration: 0.8, delay: 0.1 })
-        .fromTo('.hero-title-line', { y: 120, opacity: 0, rotate: 2 }, { y: 0, opacity: 1, rotate: 0, duration: 1.1, stagger: 0.15 }, '-=0.5')
-        .fromTo('.hero-spec', { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, '-=0.4')
-        .fromTo(rightColRef.current, { opacity: 0, x: 60, scale: 0.95 }, { opacity: 1, x: 0, scale: 1, duration: 1 }, '-=0.6')
-        .fromTo('.stat-box', { opacity: 0, y: 30, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, stagger: 0.12, ease: 'back.out(1.4)' }, '-=0.4')
+      // Initial cinematic reveal
+      tl.fromTo('.hero-tag', { opacity: 0, scale: 0.8, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, delay: 0.1 })
+        .fromTo('.hero-title-line', { y: 130, opacity: 0, rotate: 3 }, { y: 0, opacity: 1, rotate: 0, duration: 1.2, stagger: 0.15 }, '-=0.6')
+        .fromTo('.hero-spec', { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, '-=0.5')
+        .fromTo(rightColRef.current, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 1.1 }, '-=0.7')
+        .fromTo('.stat-box', { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.5)' }, '-=0.5')
+
+      // Scroll Scrub Flight: As you scroll down out of hero, telemetry shifts & morphs gracefully into next section
+      gsap.to(rightColRef.current, {
+        y: 120,
+        x: -20,
+        scale: 0.96,
+        opacity: 0.7,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+      })
+
+      gsap.to(leftColRef.current, {
+        y: -60,
+        opacity: 0.4,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1.2,
+        },
+      })
     }, containerRef)
 
     return () => ctx.revert()
   }, [])
+
+  // Interactive 3D Card Tilt for Telemetry Card
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!telemetryCardRef.current) return
+    const rect = telemetryCardRef.current.getBoundingClientRect()
+    const x = e.clientX - rect.left - rect.width / 2
+    const y = e.clientY - rect.top - rect.height / 2
+    telemetryCardRef.current.style.transform = `perspective(1000px) rotateY(${x * 0.04}deg) rotateX(${-y * 0.04}deg) translateY(-5px)`
+  }
+
+  const handleMouseLeave = () => {
+    if (!telemetryCardRef.current) return
+    telemetryCardRef.current.style.transform = `perspective(1000px) rotateY(0deg) rotateX(0deg) translateY(0px)`
+  }
 
   return (
     <section
@@ -64,14 +110,14 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-screen pt-32 pb-20 px-6 sm:px-10 flex flex-col justify-center border-b border-border tech-grid overflow-hidden"
     >
-      {/* Background Section Watermark */}
-      <div className="absolute top-12 -right-10 watermark-text select-none">
+      {/* Background Section Watermark with scroll scrub drift */}
+      <div className="absolute top-12 -right-10 watermark-text select-none hero-watermark">
         ENGINEER
       </div>
 
       <div className="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Left Column: Hero Title & Editorial Bio */}
-        <div ref={leftColRef} className="lg:col-span-7 flex flex-col items-start text-left">
+        <div ref={leftColRef} className="lg:col-span-7 flex flex-col items-start text-left will-change-transform">
           {/* Status badge */}
           <div className="hero-tag inline-flex items-center gap-3 px-4 py-2 bg-panel border border-border rounded-full font-mono text-xs text-txt-secondary mb-8 shadow-sm">
             <span className="w-2.5 h-2.5 rounded-full bg-sage animate-ping" />
@@ -100,20 +146,20 @@ export default function Hero() {
             Inspired by Linus Torvalds’ ethos: <em className="text-txt-primary not-italic font-semibold">“Talk is cheap. Show me the code.”</em>
           </p>
 
-          {/* Action buttons with full brand names and rounded shape */}
+          {/* Action buttons with dynamic pulse on hover */}
           <div className="hero-spec flex flex-wrap gap-4 items-center font-mono text-xs">
             <a
               href="#projects"
-              className="px-7 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl flex items-center gap-2.5 transition-all shadow-md hover:scale-105"
+              className="px-7 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl flex items-center gap-2.5 transition-all shadow-md hover:scale-105 active:scale-95"
             >
               Explore Projects
-              <ArrowDown className="w-4 h-4" />
+              <ArrowDown className="w-4 h-4 animate-bounce" />
             </a>
             <a
               href="https://github.com/Krish120907"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-4 bg-panel border border-border hover:border-rust rounded-xl text-txt-primary tracking-wider transition-all flex items-center gap-2.5 hover:scale-105"
+              className="px-7 py-4 bg-panel border border-border hover:border-rust rounded-xl text-txt-primary tracking-wider transition-all flex items-center gap-2.5 hover:scale-105 active:scale-95"
             >
               <GithubIcon className="w-4 h-4" />
               GitHub Profile
@@ -122,13 +168,18 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Technical Stats & Telemetry */}
-        <div ref={rightColRef} className="lg:col-span-5 flex flex-col gap-5">
-          {/* Bento Card 1: System Telemetry */}
-          <div className="stat-box matte-panel p-7">
+        {/* Right Column: Technical Stats & Morphable Telemetry */}
+        <div ref={rightColRef} className="lg:col-span-5 flex flex-col gap-5 will-change-transform">
+          {/* Bento Card 1: 3D Interactive System Telemetry */}
+          <div
+            ref={telemetryCardRef}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            className="stat-box matte-panel p-7 transition-all duration-200"
+          >
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted mb-4">
               <span className="flex items-center gap-2 text-txt-secondary font-medium">
-                <Cpu className="w-4 h-4 text-rust" />
+                <Cpu className="w-4 h-4 text-rust animate-spin" style={{ animationDuration: '12s' }} />
                 Environment & Core Spec
               </span>
               <span className="px-2.5 py-0.5 bg-surface rounded-full text-[10px]">Arch & Debian</span>
@@ -149,44 +200,44 @@ export default function Hero() {
               <div className="flex justify-between py-1.5">
                 <span className="text-txt-muted">Status</span>
                 <span className="text-sage font-medium flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-sage" />
+                  <Activity className="w-3.5 h-3.5 text-sage animate-pulse" />
                   Active Development
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Bento Card 2: Innovation Highlights (No Academic Record) */}
+          {/* Bento Card 2: Innovation Highlights with floating badge */}
           <div className="grid grid-cols-2 gap-4">
-            <div className="stat-box matte-panel p-5">
+            <div className="stat-box matte-panel p-5 group hover:border-rust transition-colors">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-xs text-txt-muted">Hackathon</span>
-                <Award className="w-4 h-4 text-rust" />
+                <Award className="w-4 h-4 text-rust group-hover:scale-125 transition-transform" />
               </div>
               <span className="font-display font-extrabold text-2xl text-rust">SIH R2</span>
               <p className="text-xs text-txt-secondary mt-1">Smart India Hackathon Participant</p>
             </div>
-            <div className="stat-box matte-panel p-5">
+            <div className="stat-box matte-panel p-5 group hover:border-ochre transition-colors">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-xs text-txt-muted">Research</span>
-                <Sparkles className="w-4 h-4 text-ochre" />
+                <Sparkles className="w-4 h-4 text-ochre group-hover:scale-125 transition-transform" />
               </div>
               <span className="font-display font-extrabold text-2xl text-ochre">Avishkar</span>
               <p className="text-xs text-txt-secondary mt-1">University Level Research Meet</p>
             </div>
           </div>
 
-          {/* Bento Card 3: Direct Link Tile */}
-          <div className="stat-box matte-panel matte-panel-interactive p-6 flex items-center justify-between">
+          {/* Bento Card 3: Interactive Link Tile */}
+          <div className="stat-box matte-panel matte-panel-interactive p-6 flex items-center justify-between group">
             <div>
               <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">Featured Initiative</span>
-              <span className="font-display font-bold text-lg text-txt-primary">ChalSmooth Navigation</span>
+              <span className="font-display font-bold text-lg text-txt-primary group-hover:text-rust transition-colors">ChalSmooth Navigation</span>
             </div>
             <a
               href="https://github.com/Krish120907/ChalSmooth"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 bg-surface border border-border rounded-xl hover:border-rust flex items-center justify-center text-txt-primary hover:text-rust transition-all hover:scale-105"
+              className="w-11 h-11 bg-surface border border-border rounded-xl group-hover:border-rust flex items-center justify-center text-txt-primary group-hover:text-rust transition-all group-hover:scale-110 group-hover:rotate-12"
               aria-label="View ChalSmooth on GitHub"
             >
               <ArrowUpRight className="w-5 h-5" />

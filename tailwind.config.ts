@@ -29,6 +29,23 @@ const config: Config = {
         display: ['"Syne"', '"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
+      animation: {
+        'morph-slow': 'morphShape 18s ease-in-out infinite alternate',
+        'morph-medium': 'morphShape 14s ease-in-out infinite alternate-reverse',
+        'morph-fast': 'morphShape 10s ease-in-out infinite alternate',
+        'float-slow': 'floatSubtle 6s ease-in-out infinite',
+      },
+      keyframes: {
+        morphShape: {
+          '0%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+          '50%': { borderRadius: '30% 60% 70% 40% / 50% 60% 30% 60%' },
+          '100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+        },
+        floatSubtle: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+      },
     },
   },
   plugins: [],

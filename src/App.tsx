@@ -1,4 +1,5 @@
 import './index.css'
+import MorphBackground from './components/MorphBackground'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -11,18 +12,24 @@ import Footer from './components/Footer'
 
 function App() {
   return (
-    <div className="bg-base min-h-screen">
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
+    <div className="bg-canvas min-h-screen relative text-txt-primary">
+      {/* Morphing Liquid Ambient Backdrop */}
+      <MorphBackground />
+
+      {/* Main Foreground Content */}
+      <div className="relative z-10">
+        <Navbar />
+        <main>
+          <Hero />
+          <About />
+          <Skills />
+          <Projects />
+          <Experience />
+          <Certifications />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   )
 }
