@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-base: #0a0a0f;
+  --color-surface: #141420;
+  --color-elevated: #1e1e2e;
+  --color-indigo: #6c63ff;
+  --color-cyan: #00b4d8;
+  --color-amber: #f4a261;
+  --color-text: #e2e8f0;
+  --color-muted: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-base);
+  color: var(--color-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-indigo);
+  border-radius: 3px;
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #6c63ff, #00b4d8, #f4a261);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 5s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Dot grid background pattern */
+.dot-grid {
+  background-image: radial-gradient(circle, #6c63ff22 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Glowing card hover */
+.card-glow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 32px #6c63ff44, 0 8px 32px #00000066;
+  transform: translateY(-4px);
+}
+
+/* Timeline line */
+.timeline-line {
+  background: linear-gradient(to bottom, var(--color-indigo), var(--color-cyan));
+}
+
+/* Typewriter cursor */
+.typewriter-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: var(--color-indigo);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Skill badge */
+.skill-badge {
+  background: linear-gradient(135deg, #6c63ff18, #00b4d818);
+  border: 1px solid #6c63ff33;
+  transition: all 0.2s ease;
+}
+.skill-badge:hover {
+  background: linear-gradient(135deg, #6c63ff33, #00b4d833);
+  border-color: #6c63ff88;
+  transform: scale(1.05);
+}
+
+/* Section fade in utility (used by GSAP targets) */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Navbar blur */
+.navbar-blur {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
