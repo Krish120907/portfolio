@@ -44,16 +44,15 @@ export default function About() {
       className="py-28 px-6 sm:px-10 border-b border-border relative overflow-hidden"
     >
       <div className="absolute top-6 right-0 watermark-text opacity-40 select-none">
-        01 // BIOGRAPHY
+        BIOGRAPHY
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Left-Aligned Section Header */}
         <div className="about-header max-w-2xl mb-16 text-left">
           <div className="flex items-center gap-3 font-mono text-xs text-rust mb-3">
-            <span>[ 01 ]</span>
             <span className="w-8 h-px bg-rust" />
-            <span className="tracking-widest uppercase">System Background</span>
+            <span className="tracking-widest uppercase font-semibold">Background</span>
           </div>
           <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-txt-primary tracking-tight">
             Pragmatic Engineering & Linux Foundations.
@@ -65,12 +64,12 @@ export default function About() {
           {/* Main Dossier (8 cols) */}
           <div className="about-block lg:col-span-8 matte-panel p-8 sm:p-10 flex flex-col gap-6 text-left">
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted">
-              <span>CORE PHILOSOPHY & OBJECTIVES</span>
-              <span>EST. PUNE, IN</span>
+              <span>Core Philosophy & Objectives</span>
+              <span className="px-3 py-1 bg-surface rounded-full">Pune, India</span>
             </div>
 
             <p className="text-txt-primary text-lg sm:text-xl font-medium leading-relaxed">
-              I am a Computer Engineering scholar at Savitribai Phule Pune University (SPPU), concentrating on backend systems, local machine intelligence, and mobile sensor networks.
+              I am a Computer Engineering student at Savitribai Phule Pune University (SPPU), concentrating on backend systems, local machine intelligence, and mobile sensor networks.
             </p>
 
             <div className="space-y-4 text-txt-secondary text-base leading-relaxed">
@@ -84,31 +83,31 @@ export default function About() {
 
             {/* Quick Specs Footprint */}
             <div className="pt-6 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
                 <MapPin className="w-4 h-4 text-rust flex-shrink-0" />
                 <div>
-                  <span className="text-txt-muted block mb-0.5">// LOCATION</span>
+                  <span className="text-txt-muted block text-[10px]">Location</span>
                   <span className="text-txt-primary font-medium">Pune, MH</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
                 <GraduationCap className="w-4 h-4 text-ochre flex-shrink-0" />
                 <div>
-                  <span className="text-txt-muted block mb-0.5">// DEGREE</span>
+                  <span className="text-txt-muted block text-[10px]">Degree</span>
                   <span className="text-txt-primary font-medium">B.Tech CSE</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
                 <Building2 className="w-4 h-4 text-slate flex-shrink-0" />
                 <div>
-                  <span className="text-txt-muted block mb-0.5">// AFFILIATION</span>
-                  <span className="text-txt-primary font-medium">SPPU Univ</span>
+                  <span className="text-txt-muted block text-[10px]">University</span>
+                  <span className="text-txt-primary font-medium">SPPU</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2.5 p-2 rounded-xl bg-surface/50 border border-border/50">
                 <ShieldCheck className="w-4 h-4 text-sage flex-shrink-0" />
                 <div>
-                  <span className="text-txt-muted block mb-0.5">// STANCE</span>
+                  <span className="text-txt-muted block text-[10px]">Focus</span>
                   <span className="text-sage font-medium">Open Source</span>
                 </div>
               </div>
@@ -120,33 +119,33 @@ export default function About() {
             {/* Linus Quote Card */}
             <div className="about-block matte-panel p-6 bg-surface border-l-4 border-l-rust">
               <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] text-rust uppercase tracking-wider">
-                  // GUIDING DIRECTIVE
+                <span className="font-mono text-[11px] text-rust uppercase tracking-wider font-semibold">
+                  Guiding Directive
                 </span>
                 <Quote className="w-4 h-4 text-rust" />
               </div>
               <p className="font-display font-bold text-lg text-txt-primary italic mb-3">
                 “Given enough eyeballs, all bugs are shallow.”
               </p>
-              <span className="font-mono text-xs text-txt-muted">— Linus's Law</span>
+              <span className="font-mono text-xs text-txt-muted">— Linus Torvalds</span>
             </div>
 
             {/* Active Pursuits Card */}
             <div className="about-block matte-panel p-6">
-              <span className="font-mono text-[11px] text-ochre uppercase tracking-wider block mb-4">
-                // CURRENT EXPLORATION
+              <span className="font-mono text-[11px] text-ochre uppercase tracking-wider block mb-4 font-semibold">
+                Current Exploration
               </span>
               <ul className="space-y-3 font-mono text-xs text-txt-secondary">
-                <li className="flex items-start gap-2">
-                  <ChevronRight className="w-3.5 h-3.5 text-rust mt-0.5 flex-shrink-0" />
+                <li className="flex items-start gap-2.5">
+                  <ChevronRight className="w-4 h-4 text-rust mt-0.5 flex-shrink-0" />
                   <span>Autonomous road anomaly classifiers on mobile NPU</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <ChevronRight className="w-3.5 h-3.5 text-sage mt-0.5 flex-shrink-0" />
+                <li className="flex items-start gap-2.5">
+                  <ChevronRight className="w-4 h-4 text-sage mt-0.5 flex-shrink-0" />
                   <span>Self-hosted LLMs using Ollama for document compliance</span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <ChevronRight className="w-3.5 h-3.5 text-slate mt-0.5 flex-shrink-0" />
+                <li className="flex items-start gap-2.5">
+                  <ChevronRight className="w-4 h-4 text-slate mt-0.5 flex-shrink-0" />
                   <span>High-concurrency web protocols & low-latency APIs</span>
                 </li>
               </ul>

@@ -30,26 +30,26 @@ export default function ProjectCarousel() {
     >
       {/* Index Tab Row */}
       <div className="flex flex-wrap items-center justify-between pb-6 mb-8 border-b border-border gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Layers className="w-4 h-4 text-rust" />
-          <span className="font-mono text-xs uppercase tracking-widest text-txt-primary font-bold">
-            CURATED HIGHLIGHTS [0{activeIndex + 1} / 0{count}]
+          <span className="font-mono text-xs uppercase tracking-wider text-txt-primary font-bold">
+            Curated Highlights (0{activeIndex + 1} of 0{count})
           </span>
         </div>
 
-        {/* Numeric Navigation Selector */}
+        {/* Rounded Navigation Selector */}
         <div className="flex items-center gap-2 font-mono text-xs">
           {pinnedProjects.map((p, idx) => (
             <button
               key={p.name}
               onClick={() => setActiveIndex(idx)}
-              className={`px-3 py-1.5 border transition-all ${
+              className={`px-3.5 py-1.5 rounded-full border transition-all ${
                 activeIndex === idx
-                  ? 'border-rust bg-rust text-white font-bold'
+                  ? 'border-rust bg-rust text-white font-bold scale-105 shadow-sm'
                   : 'border-border text-txt-muted hover:text-txt-primary hover:border-txt-muted'
               }`}
             >
-              0{idx + 1} // {p.name.slice(0, 8).toUpperCase()}
+              0{idx + 1} {p.name}
             </button>
           ))}
         </div>
@@ -61,9 +61,9 @@ export default function ProjectCarousel() {
         <div className="lg:col-span-8 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 font-mono text-xs text-ochre mb-3">
-              <span>SYSTEM ARCHITECTURE</span>
-              <span>//</span>
-              <span className="uppercase text-txt-muted">PRODUCTION READY</span>
+              <span className="font-semibold">System Architecture</span>
+              <span className="text-border">•</span>
+              <span className="text-txt-muted">Production Grade</span>
             </div>
 
             <h3 className="font-display font-black text-3xl sm:text-5xl text-txt-primary mb-5 tracking-tight">
@@ -75,12 +75,12 @@ export default function ProjectCarousel() {
             </p>
           </div>
 
-          {/* Stack Chips */}
+          {/* Stack Chips with rounded pills */}
           <div className="flex flex-wrap gap-2 pt-4 border-t border-border">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-xs px-3 py-1 bg-surface border border-border text-txt-secondary"
+                className="font-mono text-xs px-3.5 py-1 bg-surface border border-border rounded-full text-txt-secondary"
               >
                 {tag}
               </span>
@@ -89,22 +89,22 @@ export default function ProjectCarousel() {
         </div>
 
         {/* Right Column: Actions & Technical Snapshot */}
-        <div className="lg:col-span-4 bg-surface p-6 border border-border flex flex-col justify-between gap-6">
+        <div className="lg:col-span-4 bg-surface p-6 border border-border rounded-xl flex flex-col justify-between gap-6">
           <div className="font-mono text-xs space-y-3">
-            <span className="text-txt-muted block uppercase tracking-wider pb-2 border-b border-border">
-              // TELEMETRY
+            <span className="text-txt-muted block uppercase tracking-wider pb-2 border-b border-border font-semibold">
+              Project Telemetry
             </span>
             <div className="flex justify-between">
-              <span className="text-txt-muted">SOURCE STATUS</span>
-              <span className="text-sage font-semibold">PUBLIC REPO</span>
+              <span className="text-txt-muted">Source Status</span>
+              <span className="text-sage font-semibold">Public Repo</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-txt-muted">AUTHOR</span>
-              <span className="text-txt-primary">KRISH MAURYA</span>
+              <span className="text-txt-muted">Author</span>
+              <span className="text-txt-primary">Krish Maurya</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-txt-muted">INSPECTION</span>
-              <span className="text-ochre">AVAILABLE</span>
+              <span className="text-txt-muted">Inspection</span>
+              <span className="text-ochre">Available</span>
             </div>
           </div>
 
@@ -113,27 +113,27 @@ export default function ProjectCarousel() {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 bg-rust hover:bg-clay text-white font-bold text-center tracking-wider transition-colors flex items-center justify-center gap-2"
+              className="w-full py-3.5 px-4 bg-rust hover:bg-clay text-white font-bold text-center tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 hover:scale-105 shadow-sm"
             >
-              <GithubIcon className="w-3.5 h-3.5" />
-              LAUNCH GITHUB REPO
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <GithubIcon className="w-4 h-4" />
+              Launch on GitHub
+              <ArrowUpRight className="w-4 h-4" />
             </a>
             <div className="flex items-center justify-between text-[11px] text-txt-muted px-1">
               <span className="flex items-center gap-1.5">
                 {isPaused ? <Pause className="w-3 h-3 text-ochre" /> : <Play className="w-3 h-3 text-sage" />}
-                {isPaused ? 'PAUSED' : 'AUTO-CYCLING'}
+                {isPaused ? 'Paused' : 'Auto-cycling'}
               </span>
-              <span>HOVER TO FREEZE</span>
+              <span>Hover to pause</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Progress Line */}
-      <div className="w-full bg-border h-0.5 mt-8 overflow-hidden">
+      <div className="w-full bg-border h-1 rounded-full mt-8 overflow-hidden">
         <div
-          className="bg-rust h-full transition-all duration-500 ease-out"
+          className="bg-rust h-full rounded-full transition-all duration-500 ease-out"
           style={{ width: `${((activeIndex + 1) / count) * 100}%` }}
         />
       </div>

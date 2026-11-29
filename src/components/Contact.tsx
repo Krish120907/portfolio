@@ -35,33 +35,32 @@ export default function Contact() {
       className="py-28 px-6 sm:px-10 border-b border-border relative bg-panel/30 overflow-hidden"
     >
       <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
-        06 // DISPATCH
+        CONTACT
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10 text-left">
         {/* Header */}
         <div className="contact-fade max-w-2xl mb-16">
           <div className="flex items-center gap-3 font-mono text-xs text-rust mb-3">
-            <span>[ 06 ]</span>
             <span className="w-8 h-px bg-rust" />
-            <span className="tracking-widest uppercase">Direct Transmission</span>
+            <span className="tracking-widest uppercase font-semibold">Direct Communication</span>
           </div>
           <h2 className="font-display font-black text-4xl sm:text-6xl text-txt-primary tracking-tight leading-[1.05]">
             Initiate Contact.
           </h2>
           <p className="text-txt-secondary text-base sm:text-lg mt-4">
-            Available for software engineering roles, open-source initiatives, or Linux kernel discussions.
+            Available for software engineering roles, open-source initiatives, or Linux system discussions.
           </p>
         </div>
 
-        {/* Asymmetrical Bento Grid */}
+        {/* Asymmetrical Bento Grid with Rounded Surfaces */}
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           {/* Main Action Block: 8 cols */}
           <div className="contact-fade lg:col-span-8 matte-panel p-8 sm:p-12 flex flex-col justify-between">
             <div>
-              <span className="font-mono text-xs text-ochre uppercase tracking-wider block mb-4 flex items-center gap-2">
+              <span className="font-mono text-xs text-ochre uppercase tracking-wider block mb-4 flex items-center gap-2 font-semibold">
                 <Mail className="w-4 h-4 text-ochre" />
-                // DIRECT EMAIL CHANNEL
+                Direct Email Channel
               </span>
               <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-txt-primary mb-4">
                 krishmaurya7156@gmail.com
@@ -76,18 +75,18 @@ export default function Contact() {
                 href="https://mail.google.com/mail/?view=cm&to=krishmaurya7156@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider transition-colors flex items-center gap-2"
+                className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl transition-all flex items-center gap-2 hover:scale-105 shadow-md"
               >
                 <Send className="w-4 h-4" />
-                OPEN GMAIL COMPOSE
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                Open Gmail Compose
+                <ArrowUpRight className="w-4 h-4" />
               </a>
               <a
                 href="mailto:krishmaurya7156@gmail.com"
-                className="px-6 py-4 bg-surface border border-border hover:border-rust text-txt-primary tracking-wider transition-colors flex items-center gap-2"
+                className="px-6 py-4 bg-surface border border-border hover:border-rust text-txt-primary tracking-wider rounded-xl transition-all flex items-center gap-2 hover:scale-105"
               >
                 <Mail className="w-4 h-4" />
-                DEFAULT MAIL CLIENT (MAILTO)
+                Default Mail Client
               </a>
             </div>
           </div>
@@ -101,19 +100,19 @@ export default function Contact() {
               className="matte-panel matte-panel-interactive p-6 flex items-center justify-between group"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-rust group-hover:border-rust transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-rust group-hover:border-rust transition-all group-hover:scale-105">
                   <GithubIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">
-                    SOURCE REPOSITORY
+                    Source Code
                   </span>
                   <span className="font-display font-bold text-base text-txt-primary group-hover:text-rust transition-colors">
-                    GitHub // @Krish120907
+                    GitHub Profile
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-rust transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-rust transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <a
@@ -123,34 +122,34 @@ export default function Contact() {
               className="matte-panel matte-panel-interactive p-6 flex items-center justify-between group"
             >
               <div className="flex items-center gap-3.5">
-                <div className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-ochre group-hover:border-ochre transition-colors">
+                <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-ochre group-hover:border-ochre transition-all group-hover:scale-105">
                   <LinkedinIcon className="w-5 h-5" />
                 </div>
                 <div>
                   <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">
-                    PROFESSIONAL NETWORK
+                    Professional Network
                   </span>
                   <span className="font-display font-bold text-base text-txt-primary group-hover:text-ochre transition-colors">
-                    LinkedIn // Krish Maurya
+                    LinkedIn Network
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-ochre transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-ochre transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
 
             <div className="matte-panel p-6 flex items-start gap-3.5">
-              <div className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-txt-muted flex-shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted flex-shrink-0">
                 <Phone className="w-5 h-5 text-sage" />
               </div>
               <div>
                 <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-1">
-                  TELEPHONE / WHATSAPP
+                  Telephone & WhatsApp
                 </span>
                 <span className="font-mono text-sm text-txt-primary font-semibold block">
                   +91 8623007987
                 </span>
-                <span className="font-mono text-[10px] text-txt-muted mt-0.5 block">
-                  PUNE, MAHARASHTRA, INDIA
+                <span className="font-mono text-[11px] text-txt-muted mt-0.5 block">
+                  Pune, Maharashtra, India
                 </span>
               </div>
             </div>

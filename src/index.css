@@ -18,7 +18,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Custom crisp matte scrollbar */
+/* Custom rounded matte scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -27,27 +27,29 @@ body {
 }
 ::-webkit-scrollbar-thumb {
   background: #2a2e39;
-  border-radius: 2px;
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #d96846;
 }
 
-/* Solid matte card borders with crisp tactile shadows */
+/* Rounded matte card styling with dynamic smooth lift & border transitions */
 .matte-panel {
   background: #16181d;
   border: 1px solid #2a2e39;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+  border-radius: 1.25rem; /* modern rounded-2xl */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .matte-panel:hover {
   border-color: #444a5b;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.6);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.65);
 }
 
 .matte-panel-interactive:hover {
   border-color: #d96846;
+  box-shadow: 0 20px 35px -10px rgba(217, 104, 70, 0.15);
 }
 
 /* Section watermark typography */
@@ -74,7 +76,7 @@ body {
   50% { opacity: 0; }
 }
 
-/* Minimalist technical grid background */
+/* Subtle tech grid background */
 .tech-grid {
   background-size: 40px 40px;
   background-image: 

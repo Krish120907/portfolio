@@ -6,10 +6,10 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-left">
         <div>
           <span className="font-display font-extrabold text-xl text-txt-primary tracking-tight block">
-            KRISH MAURYA
+            Krish Maurya
           </span>
           <span className="font-mono text-xs text-txt-muted mt-1 block">
-            COMPUTER ENGINEERING // LINUX & OPEN SOURCE ENTHUSIAST
+            Computer Engineering • Linux & Open Source Enthusiast
           </span>
         </div>
 
@@ -20,7 +20,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="hover:text-rust transition-colors"
           >
-            GITHUB ↗
+            GitHub
           </a>
           <a
             href="https://www.linkedin.com/in/krish-satyprakash-maurya/"
@@ -28,18 +28,18 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="hover:text-rust transition-colors"
           >
-            LINKEDIN ↗
+            LinkedIn
           </a>
           <a
             href="#hero"
-            className="hover:text-txt-primary transition-colors text-txt-muted"
+            className="hover:text-txt-primary transition-colors text-txt-muted px-3 py-1 bg-panel border border-border rounded-full"
           >
-            [BACK TO TOP ↑]
+            Back to top ↑
           </a>
         </div>
 
         <div className="font-mono text-xs text-txt-muted">
-          <span>© {currentYear} // ALL RIGHTS RESERVED</span>
+          <span>© {currentYear} • All rights reserved</span>
         </div>
       </div>
     </footer>
