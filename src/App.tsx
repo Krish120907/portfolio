@@ -1,4 +1,5 @@
 import './index.css'
+import bgImage from './Screenshot 2026-11-29 203444.png'
 import Snowfall from './components/Snowfall'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -10,16 +11,13 @@ import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-const BG_IMAGE_URL =
-  'https://t4.ftcdn.net/jpg/22/30/43/31/360_F_2230433178_Hel9MDZL9MnUa0K95bu090Xebmms4Hsy.jpg'
-
 function App() {
   return (
     <div className="bg-canvas min-h-screen relative text-txt-primary overflow-x-hidden">
       {/* Fixed Snowy Landscape Photo Background */}
       <div
         className="fixed inset-0 pointer-events-none z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url('${BG_IMAGE_URL}')` }}
+        style={{ backgroundImage: `url('${bgImage}')` }}
         aria-hidden="true"
       />
 
