@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Code2, BrainCircuit, Network } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -9,6 +10,7 @@ const SKILL_MATRIX = [
     category: 'LANGUAGES & RUNTIMES',
     tag: 'CORE',
     accent: '#d96846', // rust
+    icon: Code2,
     items: [
       { name: 'Python', level: 'ADVANCED', note: 'AI/ML, scripts, automation' },
       { name: 'C++', level: 'COMPETENT', note: 'Algorithms, data structures' },
@@ -22,6 +24,7 @@ const SKILL_MATRIX = [
     category: 'INTELLIGENCE & MACHINE LEARNING',
     tag: 'EMBEDDINGS',
     accent: '#d4a359', // ochre
+    icon: BrainCircuit,
     items: [
       { name: 'TensorFlow Lite', level: 'APPLIED', note: 'Mobile on-device models' },
       { name: 'Ollama & Local LLMs', level: 'APPLIED', note: 'Air-gapped inferencing' },
@@ -33,6 +36,7 @@ const SKILL_MATRIX = [
     category: 'ARCHITECTURE, WEB & PLATFORMS',
     tag: 'SYSTEMS',
     accent: '#78927a', // sage
+    icon: Network,
     items: [
       { name: 'REST APIs', level: 'ADVANCED', note: 'JSON serialization, contract design' },
       { name: 'React & TypeScript', level: 'PROFICIENT', note: 'Component architectures' },
@@ -103,53 +107,57 @@ export default function Skills() {
 
         {/* 3-Column Solid Matte Bento */}
         <div className="skills-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
-          {SKILL_MATRIX.map((group) => (
-            <div
-              key={group.category}
-              className="skill-matrix-card matte-panel p-6 flex flex-col justify-between text-left"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-border font-mono text-xs">
-                  <span className="text-txt-primary font-semibold tracking-wider">
-                    {group.category}
-                  </span>
-                  <span
-                    className="px-2 py-0.5 border text-[10px] tracking-widest font-bold"
-                    style={{ borderColor: group.accent, color: group.accent }}
-                  >
-                    {group.tag}
-                  </span>
-                </div>
-
-                <div className="space-y-4">
-                  {group.items.map((item) => (
-                    <div
-                      key={item.name}
-                      className="group/item pb-3 border-b border-border/30 last:border-none transition-colors"
-                    >
-                      <div className="flex items-center justify-between font-mono text-xs mb-1">
-                        <span className="text-txt-primary font-bold group-hover/item:text-rust transition-colors">
-                          {item.name}
-                        </span>
-                        <span className="text-[10px] text-txt-muted tracking-wider">
-                          {item.level}
-                        </span>
-                      </div>
-                      <p className="text-xs text-txt-muted group-hover/item:text-txt-secondary transition-colors">
-                        {item.note}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Bottom Card Footer Accent */}
+          {SKILL_MATRIX.map((group) => {
+            const Icon = group.icon
+            return (
               <div
-                className="w-12 h-1 mt-6 transition-all duration-300"
-                style={{ backgroundColor: group.accent }}
-              />
-            </div>
-          ))}
+                key={group.category}
+                className="skill-matrix-card matte-panel p-6 flex flex-col justify-between text-left"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-4 mb-6 border-b border-border font-mono text-xs">
+                    <span className="text-txt-primary font-semibold tracking-wider flex items-center gap-2">
+                      <Icon className="w-4 h-4" style={{ color: group.accent }} />
+                      {group.category}
+                    </span>
+                    <span
+                      className="px-2 py-0.5 border text-[10px] tracking-widest font-bold"
+                      style={{ borderColor: group.accent, color: group.accent }}
+                    >
+                      {group.tag}
+                    </span>
+                  </div>
+
+                  <div className="space-y-4">
+                    {group.items.map((item) => (
+                      <div
+                        key={item.name}
+                        className="group/item pb-3 border-b border-border/30 last:border-none transition-colors"
+                      >
+                        <div className="flex items-center justify-between font-mono text-xs mb-1">
+                          <span className="text-txt-primary font-bold group-hover/item:text-rust transition-colors">
+                            {item.name}
+                          </span>
+                          <span className="text-[10px] text-txt-muted tracking-wider">
+                            {item.level}
+                          </span>
+                        </div>
+                        <p className="text-xs text-txt-muted group-hover/item:text-txt-secondary transition-colors">
+                          {item.note}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Bottom Card Footer Accent */}
+                <div
+                  className="w-12 h-1 mt-6 transition-all duration-300"
+                  style={{ backgroundColor: group.accent }}
+                />
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

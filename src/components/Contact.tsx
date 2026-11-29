@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Mail, Phone, ArrowUpRight, Send } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from './icons/BrandIcons'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -57,7 +59,8 @@ export default function Contact() {
           {/* Main Action Block: 8 cols */}
           <div className="contact-fade lg:col-span-8 matte-panel p-8 sm:p-12 flex flex-col justify-between">
             <div>
-              <span className="font-mono text-xs text-ochre uppercase tracking-wider block mb-4">
+              <span className="font-mono text-xs text-ochre uppercase tracking-wider block mb-4 flex items-center gap-2">
+                <Mail className="w-4 h-4 text-ochre" />
                 // DIRECT EMAIL CHANNEL
               </span>
               <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-txt-primary mb-4">
@@ -73,14 +76,17 @@ export default function Contact() {
                 href="https://mail.google.com/mail/?view=cm&to=krishmaurya7156@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider transition-colors"
+                className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider transition-colors flex items-center gap-2"
               >
-                OPEN GMAIL COMPOSE ↗
+                <Send className="w-4 h-4" />
+                OPEN GMAIL COMPOSE
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
               <a
                 href="mailto:krishmaurya7156@gmail.com"
-                className="px-6 py-4 bg-surface border border-border hover:border-rust text-txt-primary tracking-wider transition-colors"
+                className="px-6 py-4 bg-surface border border-border hover:border-rust text-txt-primary tracking-wider transition-colors flex items-center gap-2"
               >
+                <Mail className="w-4 h-4" />
                 DEFAULT MAIL CLIENT (MAILTO)
               </a>
             </div>
@@ -94,17 +100,20 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="matte-panel matte-panel-interactive p-6 flex items-center justify-between group"
             >
-              <div>
-                <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-1">
-                  SOURCE REPOSITORY
-                </span>
-                <span className="font-display font-bold text-lg text-txt-primary group-hover:text-rust transition-colors">
-                  GitHub // @Krish120907
-                </span>
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-rust group-hover:border-rust transition-colors">
+                  <GithubIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">
+                    SOURCE REPOSITORY
+                  </span>
+                  <span className="font-display font-bold text-base text-txt-primary group-hover:text-rust transition-colors">
+                    GitHub // @Krish120907
+                  </span>
+                </div>
               </div>
-              <span className="font-mono text-lg text-txt-muted group-hover:text-rust transition-colors">
-                ↗
-              </span>
+              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-rust transition-colors" />
             </a>
 
             <a
@@ -113,29 +122,37 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="matte-panel matte-panel-interactive p-6 flex items-center justify-between group"
             >
-              <div>
-                <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-1">
-                  PROFESSIONAL NETWORK
-                </span>
-                <span className="font-display font-bold text-lg text-txt-primary group-hover:text-ochre transition-colors">
-                  LinkedIn // Krish Maurya
-                </span>
+              <div className="flex items-center gap-3.5">
+                <div className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-ochre group-hover:border-ochre transition-colors">
+                  <LinkedinIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">
+                    PROFESSIONAL NETWORK
+                  </span>
+                  <span className="font-display font-bold text-base text-txt-primary group-hover:text-ochre transition-colors">
+                    LinkedIn // Krish Maurya
+                  </span>
+                </div>
               </div>
-              <span className="font-mono text-lg text-txt-muted group-hover:text-ochre transition-colors">
-                ↗
-              </span>
+              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-ochre transition-colors" />
             </a>
 
-            <div className="matte-panel p-6">
-              <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-2">
-                TELEPHONE / WHATSAPP
-              </span>
-              <span className="font-mono text-sm text-txt-primary font-semibold">
-                +91 8623007987
-              </span>
-              <span className="block font-mono text-[10px] text-txt-muted mt-1">
-                PUNE, MAHARASHTRA, INDIA
-              </span>
+            <div className="matte-panel p-6 flex items-start gap-3.5">
+              <div className="w-10 h-10 bg-surface border border-border flex items-center justify-center text-txt-muted flex-shrink-0">
+                <Phone className="w-5 h-5 text-sage" />
+              </div>
+              <div>
+                <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-1">
+                  TELEPHONE / WHATSAPP
+                </span>
+                <span className="font-mono text-sm text-txt-primary font-semibold block">
+                  +91 8623007987
+                </span>
+                <span className="font-mono text-[10px] text-txt-muted mt-0.5 block">
+                  PUNE, MAHARASHTRA, INDIA
+                </span>
+              </div>
             </div>
           </div>
         </div>

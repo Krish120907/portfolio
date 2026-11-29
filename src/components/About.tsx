@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { MapPin, GraduationCap, Building2, ShieldCheck, Quote, ChevronRight } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -83,21 +84,33 @@ export default function About() {
 
             {/* Quick Specs Footprint */}
             <div className="pt-6 border-t border-border grid grid-cols-2 sm:grid-cols-4 gap-4 font-mono text-xs">
-              <div>
-                <span className="text-txt-muted block mb-1">// LOCATION</span>
-                <span className="text-txt-primary font-medium">Pune, MH</span>
+              <div className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-rust flex-shrink-0" />
+                <div>
+                  <span className="text-txt-muted block mb-0.5">// LOCATION</span>
+                  <span className="text-txt-primary font-medium">Pune, MH</span>
+                </div>
               </div>
-              <div>
-                <span className="text-txt-muted block mb-1">// DEGREE</span>
-                <span className="text-txt-primary font-medium">B.Tech CSE</span>
+              <div className="flex items-center gap-2">
+                <GraduationCap className="w-4 h-4 text-ochre flex-shrink-0" />
+                <div>
+                  <span className="text-txt-muted block mb-0.5">// DEGREE</span>
+                  <span className="text-txt-primary font-medium">B.Tech CSE</span>
+                </div>
               </div>
-              <div>
-                <span className="text-txt-muted block mb-1">// AFFILIATION</span>
-                <span className="text-txt-primary font-medium">SPPU Univ</span>
+              <div className="flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-slate flex-shrink-0" />
+                <div>
+                  <span className="text-txt-muted block mb-0.5">// AFFILIATION</span>
+                  <span className="text-txt-primary font-medium">SPPU Univ</span>
+                </div>
               </div>
-              <div>
-                <span className="text-txt-muted block mb-1">// STANCE</span>
-                <span className="text-sage font-medium">Open Source</span>
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-sage flex-shrink-0" />
+                <div>
+                  <span className="text-txt-muted block mb-0.5">// STANCE</span>
+                  <span className="text-sage font-medium">Open Source</span>
+                </div>
               </div>
             </div>
           </div>
@@ -106,9 +119,12 @@ export default function About() {
           <div className="lg:col-span-4 flex flex-col gap-6 text-left">
             {/* Linus Quote Card */}
             <div className="about-block matte-panel p-6 bg-surface border-l-4 border-l-rust">
-              <span className="font-mono text-[11px] text-rust uppercase tracking-wider block mb-2">
-                // GUIDING DIRECTIVE
-              </span>
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-[11px] text-rust uppercase tracking-wider">
+                  // GUIDING DIRECTIVE
+                </span>
+                <Quote className="w-4 h-4 text-rust" />
+              </div>
               <p className="font-display font-bold text-lg text-txt-primary italic mb-3">
                 “Given enough eyeballs, all bugs are shallow.”
               </p>
@@ -122,15 +138,15 @@ export default function About() {
               </span>
               <ul className="space-y-3 font-mono text-xs text-txt-secondary">
                 <li className="flex items-start gap-2">
-                  <span className="text-rust">▸</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-rust mt-0.5 flex-shrink-0" />
                   <span>Autonomous road anomaly classifiers on mobile NPU</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-sage">▸</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-sage mt-0.5 flex-shrink-0" />
                   <span>Self-hosted LLMs using Ollama for document compliance</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <span className="text-slate">▸</span>
+                  <ChevronRight className="w-3.5 h-3.5 text-slate mt-0.5 flex-shrink-0" />
                   <span>High-concurrency web protocols & low-latency APIs</span>
                 </li>
               </ul>

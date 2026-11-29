@@ -1,5 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { pinnedProjects } from '../../data/pinnedProjects'
+import { ArrowUpRight, Play, Pause, Layers } from 'lucide-react'
+import { GithubIcon } from '../icons/BrandIcons'
 
 export default function ProjectCarousel() {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -29,7 +31,7 @@ export default function ProjectCarousel() {
       {/* Index Tab Row */}
       <div className="flex flex-wrap items-center justify-between pb-6 mb-8 border-b border-border gap-4">
         <div className="flex items-center gap-3">
-          <span className="w-2.5 h-2.5 bg-rust inline-block" />
+          <Layers className="w-4 h-4 text-rust" />
           <span className="font-mono text-xs uppercase tracking-widest text-txt-primary font-bold">
             CURATED HIGHLIGHTS [0{activeIndex + 1} / 0{count}]
           </span>
@@ -113,11 +115,16 @@ export default function ProjectCarousel() {
               rel="noopener noreferrer"
               className="w-full py-3.5 px-4 bg-rust hover:bg-clay text-white font-bold text-center tracking-wider transition-colors flex items-center justify-center gap-2"
             >
-              LAUNCH GITHUB REPO ↗
+              <GithubIcon className="w-3.5 h-3.5" />
+              LAUNCH GITHUB REPO
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <div className="flex items-center justify-between text-[11px] text-txt-muted px-1">
-              <span>AUTO-ADVANCING</span>
-              <span>{isPaused ? '[PAUSED]' : '[RUNNING]'}</span>
+              <span className="flex items-center gap-1.5">
+                {isPaused ? <Pause className="w-3 h-3 text-ochre" /> : <Play className="w-3 h-3 text-sage" />}
+                {isPaused ? 'PAUSED' : 'AUTO-CYCLING'}
+              </span>
+              <span>HOVER TO FREEZE</span>
             </div>
           </div>
         </div>

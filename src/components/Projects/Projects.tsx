@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import ProjectCarousel from './ProjectCarousel'
 import RepoCard from './RepoCard'
 import { useGitHubRepos } from '../../hooks/useGitHubRepos'
+import { ArrowUpRight, Radio } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -93,17 +94,18 @@ export default function Projects() {
         {/* Secondary Dynamic Repos Grid */}
         <div className="repo-grid-container">
           <div className="flex items-center justify-between pb-4 mb-8 border-b border-border">
-            <div className="flex items-center gap-3 font-mono text-xs text-txt-secondary">
-              <span className="w-2 h-2 bg-sage inline-block" />
+            <div className="flex items-center gap-2 font-mono text-xs text-txt-secondary">
+              <Radio className="w-3.5 h-3.5 text-sage animate-pulse" />
               <span>GITHUB LIVE FEED [API SYNCED]</span>
             </div>
             <a
               href="https://github.com/Krish120907?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs text-rust hover:text-clay tracking-wider"
+              className="font-mono text-xs text-rust hover:text-clay tracking-wider flex items-center gap-1"
             >
-              BROWSE ALL ON GITHUB ↗
+              BROWSE ALL ON GITHUB
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
 

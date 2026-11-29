@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
+import { ArrowDown, ArrowUpRight, Cpu, Activity, Award, GraduationCap } from 'lucide-react'
+import { GithubIcon } from './icons/BrandIcons'
 
 const ROLES = [
   'ENGINEERING SYSTEMS & DISTRIBUTED WORKFLOWS',
@@ -88,7 +90,7 @@ export default function Hero() {
 
           {/* Typewriter role banner */}
           <div className="hero-spec w-full font-mono text-xs sm:text-sm tracking-wider text-ochre bg-panel/70 border-l-2 border-rust px-4 py-2.5 mb-8">
-            <span>&gt; </span>
+            <span className="text-rust mr-2">&gt;</span>
             <span className="terminal-cursor text-txt-primary font-medium">{typedText}</span>
           </div>
 
@@ -102,10 +104,10 @@ export default function Hero() {
           <div className="hero-spec flex flex-wrap gap-4 items-center font-mono text-xs">
             <a
               href="#projects"
-              className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider flex items-center gap-3 transition-colors shadow-sm"
+              className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider flex items-center gap-2.5 transition-colors shadow-sm"
             >
               EXPLORE INDEXED WORK
-              <span>↓</span>
+              <ArrowDown className="w-3.5 h-3.5" />
             </a>
             <a
               href="https://github.com/Krish120907"
@@ -113,7 +115,9 @@ export default function Hero() {
               rel="noopener noreferrer"
               className="px-6 py-4 bg-panel border border-border hover:border-rust text-txt-primary tracking-wider transition-colors flex items-center gap-2"
             >
-              VIEW GITHUB ARCHIVE ↗
+              <GithubIcon className="w-3.5 h-3.5" />
+              VIEW GITHUB ARCHIVE
+              <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
@@ -124,7 +128,7 @@ export default function Hero() {
           <div className="stat-box matte-panel p-6">
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted mb-4">
               <span className="flex items-center gap-2 text-txt-secondary">
-                <span className="w-2 h-2 bg-rust" />
+                <Cpu className="w-3.5 h-3.5 text-rust" />
                 ENVIRONMENT & CORE SPEC
               </span>
               <span>HOST: ARCH/DEBIAN</span>
@@ -144,7 +148,10 @@ export default function Hero() {
               </div>
               <div className="flex justify-between py-1">
                 <span className="text-txt-muted">STATUS</span>
-                <span className="text-sage font-medium">ACTIVE DEVELOPMENT</span>
+                <span className="text-sage font-medium flex items-center gap-1.5">
+                  <Activity className="w-3 h-3 text-sage" />
+                  ACTIVE DEVELOPMENT
+                </span>
               </div>
             </div>
           </div>
@@ -152,12 +159,18 @@ export default function Hero() {
           {/* Bento Card 2: Quick Metrics Grid */}
           <div className="grid grid-cols-2 gap-4">
             <div className="stat-box matte-panel p-5">
-              <span className="font-mono text-xs text-txt-muted block mb-1">COMPETITION</span>
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-xs text-txt-muted">COMPETITION</span>
+                <Award className="w-4 h-4 text-rust" />
+              </div>
               <span className="font-display font-extrabold text-2xl text-rust">SIH R2</span>
               <p className="text-xs text-txt-secondary mt-1">Smart India Hackathon Participant</p>
             </div>
             <div className="stat-box matte-panel p-5">
-              <span className="font-mono text-xs text-txt-muted block mb-1">ACADEMIC RECORD</span>
+              <div className="flex items-center justify-between mb-2">
+                <span className="font-mono text-xs text-txt-muted">ACADEMIC</span>
+                <GraduationCap className="w-4 h-4 text-ochre" />
+              </div>
               <span className="font-display font-extrabold text-2xl text-ochre">90% SSC</span>
               <p className="text-xs text-txt-secondary mt-1">Foundational Engineering Merit</p>
             </div>
@@ -174,8 +187,9 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="w-10 h-10 bg-surface border border-border hover:border-rust flex items-center justify-center text-txt-primary hover:text-rust transition-colors"
+              aria-label="View ChalSmooth on GitHub"
             >
-              ↗
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
         </div>

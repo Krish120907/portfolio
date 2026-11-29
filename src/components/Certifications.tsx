@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Award, FileText, CheckCircle2 } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -11,6 +12,7 @@ const ACHIEVEMENTS = [
     field: 'National Innovation',
     code: 'ACH-01',
     accent: '#d96846', // rust
+    icon: Award,
   },
   {
     title: 'Avishkar Research Competition',
@@ -18,6 +20,7 @@ const ACHIEVEMENTS = [
     field: 'Applied Research & Prototyping',
     code: 'ACH-02',
     accent: '#d4a359', // ochre
+    icon: Award,
   },
   {
     title: 'Crash Course on Python',
@@ -25,6 +28,7 @@ const ACHIEVEMENTS = [
     field: 'Systems & Algorithmic Scripting',
     code: 'CRT-01',
     accent: '#78927a', // sage
+    icon: FileText,
   },
   {
     title: 'Cybersecurity Upskilling Course',
@@ -32,6 +36,7 @@ const ACHIEVEMENTS = [
     field: 'Information Assurance & Threat Analysis',
     code: 'CRT-02',
     accent: '#60728c', // slate
+    icon: FileText,
   },
 ]
 
@@ -73,35 +78,36 @@ export default function Certifications() {
         </h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {ACHIEVEMENTS.map((item) => (
-            <div
-              key={item.code}
-              className="achieve-card matte-panel p-6 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-border font-mono text-xs">
-                  <span className="text-txt-muted">{item.code}</span>
-                  <span
-                    className="w-2 h-2 rounded-full"
-                    style={{ backgroundColor: item.accent }}
-                  />
+          {ACHIEVEMENTS.map((item) => {
+            const Icon = item.icon
+            return (
+              <div
+                key={item.code}
+                className="achieve-card matte-panel p-6 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-border font-mono text-xs">
+                    <span className="text-txt-muted">{item.code}</span>
+                    <Icon className="w-4 h-4" style={{ color: item.accent }} />
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-txt-primary mb-2 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="font-mono text-xs text-rust font-semibold mb-1">
+                    {item.role}
+                  </p>
+                  <p className="text-xs text-txt-secondary">
+                    {item.field}
+                  </p>
                 </div>
-                <h3 className="font-display font-bold text-lg text-txt-primary mb-2 leading-snug">
-                  {item.title}
-                </h3>
-                <p className="font-mono text-xs text-rust font-semibold mb-1">
-                  {item.role}
-                </p>
-                <p className="text-xs text-txt-secondary">
-                  {item.field}
-                </p>
-              </div>
 
-              <div className="pt-6 font-mono text-[10px] text-txt-muted uppercase tracking-wider">
-                STATUS // VERIFIED
+                <div className="pt-6 font-mono text-[10px] text-txt-muted uppercase tracking-wider flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3 h-3 text-sage" />
+                  STATUS // VERIFIED
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

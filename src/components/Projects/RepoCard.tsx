@@ -1,4 +1,5 @@
 import type { GitHubRepo } from '../../hooks/useGitHubRepos'
+import { ArrowUpRight, Star, GitFork, FolderGit2 } from 'lucide-react'
 
 interface RepoCardProps {
   repo: GitHubRepo
@@ -29,12 +30,13 @@ export default function RepoCard({ repo }: RepoCardProps) {
       <div>
         {/* Card Header */}
         <div className="flex items-start justify-between gap-3 mb-3">
-          <h4 className="font-display font-bold text-lg text-txt-primary group-hover:text-rust transition-colors tracking-tight line-clamp-1">
-            {repo.name}
-          </h4>
-          <span className="font-mono text-xs text-txt-muted group-hover:text-txt-primary transition-colors">
-            ↗
-          </span>
+          <div className="flex items-center gap-2">
+            <FolderGit2 className="w-4 h-4 text-txt-muted group-hover:text-rust transition-colors flex-shrink-0" />
+            <h4 className="font-display font-bold text-lg text-txt-primary group-hover:text-rust transition-colors tracking-tight line-clamp-1">
+              {repo.name}
+            </h4>
+          </div>
+          <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-txt-primary transition-colors flex-shrink-0" />
         </div>
 
         {/* Description */}
@@ -58,11 +60,15 @@ export default function RepoCard({ repo }: RepoCardProps) {
         <div className="flex items-center gap-3 text-txt-muted text-xs">
           {repo.stargazers_count > 0 && (
             <span className="flex items-center gap-1 text-ochre font-semibold">
-              ★ {repo.stargazers_count}
+              <Star className="w-3 h-3 fill-ochre" />
+              {repo.stargazers_count}
             </span>
           )}
           {repo.forks_count > 0 && (
-            <span>⑂ {repo.forks_count}</span>
+            <span className="flex items-center gap-1">
+              <GitFork className="w-3 h-3" />
+              {repo.forks_count}
+            </span>
           )}
         </div>
       </div>
