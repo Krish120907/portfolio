@@ -50,39 +50,52 @@ export default function Hero() {
   // GSAP Entrance & Scroll-driven section fly morph
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power4.out' } })
+      // Immediate clean entrance without blocking delays or hidden states
+      gsap.from(leftColRef.current, {
+        opacity: 0,
+        x: -40,
+        duration: 0.8,
+        ease: 'power3.out',
+      })
 
-      // Initial cinematic reveal
-      tl.fromTo('.hero-tag', { opacity: 0, scale: 0.8, y: -30 }, { opacity: 1, scale: 1, y: 0, duration: 0.9, delay: 0.1 })
-        .fromTo('.hero-title-line', { y: 130, opacity: 0, rotate: 3 }, { y: 0, opacity: 1, rotate: 0, duration: 1.2, stagger: 0.15 }, '-=0.6')
-        .fromTo('.hero-spec', { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.1 }, '-=0.5')
-        .fromTo(rightColRef.current, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 1.1 }, '-=0.7')
-        .fromTo('.stat-box', { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.5)' }, '-=0.5')
+      gsap.from(rightColRef.current, {
+        opacity: 0,
+        x: 40,
+        duration: 0.8,
+        delay: 0.15,
+        ease: 'power3.out',
+      })
 
-      // Scroll Scrub Flight
+      gsap.from('.stat-box', {
+        opacity: 0,
+        y: 25,
+        duration: 0.6,
+        stagger: 0.1,
+        delay: 0.2,
+        ease: 'power3.out',
+      })
+
+      // Scroll Scrub Flight only when scrolling down past top
       gsap.to(rightColRef.current, {
-        y: 120,
-        x: -20,
+        y: 100,
         scale: 0.96,
-        opacity: 0.7,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
           end: 'bottom top',
-          scrub: 1.2,
+          scrub: 1,
         },
       })
 
       gsap.to(leftColRef.current, {
-        y: -60,
-        opacity: 0.4,
+        y: -50,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
           end: 'bottom top',
-          scrub: 1.2,
+          scrub: 1,
         },
       })
     }, containerRef)
