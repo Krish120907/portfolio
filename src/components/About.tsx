@@ -12,57 +12,60 @@ export default function About() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // Header fly in
+      // Header fly in with skew
       gsap.fromTo(
         '.about-header',
-        { opacity: 0, x: -60 },
+        { opacity: 0, x: -60, skewX: -3 },
         {
           opacity: 1,
           x: 0,
-          duration: 0.9,
-          ease: 'power3.out',
+          skewX: 0,
+          duration: 1,
+          ease: 'expo.out',
           scrollTrigger: { trigger: containerRef.current, start: 'top 85%' },
         }
       )
 
-      // Main Card and Side Column fly inward from opposite directions
+      // Main Card sweeps in from left with perspective tilt
       gsap.fromTo(
         mainCardRef.current,
-        { opacity: 0, x: -80, rotateY: 5 },
+        { opacity: 0, x: -80, rotateY: 8, transformPerspective: 1200 },
         {
           opacity: 1,
           x: 0,
           rotateY: 0,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 1.1,
+          ease: 'back.out(1.3)',
           scrollTrigger: { trigger: containerRef.current, start: 'top 75%' },
         }
       )
 
+      // Side column sweeps in from right
       gsap.fromTo(
         sideColRef.current,
-        { opacity: 0, x: 80, rotateY: -5 },
+        { opacity: 0, x: 80, rotateY: -8, transformPerspective: 1200 },
         {
           opacity: 1,
           x: 0,
           rotateY: 0,
-          duration: 1,
-          ease: 'power3.out',
+          duration: 1.1,
+          ease: 'back.out(1.3)',
           scrollTrigger: { trigger: containerRef.current, start: 'top 75%' },
         }
       )
 
-      // Stagger chips inside main card
+      // Stagger chips with spring bounce
       gsap.fromTo(
         '.fact-badge',
-        { opacity: 0, scale: 0.7, y: 20 },
+        { opacity: 0, scale: 0.6, y: 25, rotation: -4 },
         {
           opacity: 1,
           scale: 1,
           y: 0,
-          duration: 0.5,
-          stagger: 0.1,
-          ease: 'back.out(2)',
+          rotation: 0,
+          duration: 0.55,
+          stagger: 0.09,
+          ease: 'back.out(2.2)',
           scrollTrigger: { trigger: mainCardRef.current, start: 'top 70%' },
         }
       )
@@ -110,7 +113,7 @@ export default function About() {
           {/* Main Dossier (8 cols) - Flies in from Left */}
           <div
             ref={mainCardRef}
-            className="lg:col-span-8 matte-panel p-8 sm:p-10 flex flex-col gap-6 text-left will-change-transform"
+            className="lg:col-span-8 matte-panel p-8 sm:p-10 flex flex-col gap-6 text-left will-change-transform contact-card-hover"
           >
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted">
               <span>Core Philosophy & Objectives</span>

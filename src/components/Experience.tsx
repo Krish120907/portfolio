@@ -35,25 +35,37 @@ export default function Experience() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         '.timeline-header',
-        { opacity: 0, x: -30 },
+        { opacity: 0, x: -40, skewX: -2 },
         {
           opacity: 1,
           x: 0,
-          duration: 0.8,
+          skewX: 0,
+          duration: 0.9,
+          ease: 'expo.out',
           scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
         }
       )
       gsap.fromTo(
+        '.timeline-glow-bar',
+        { scaleY: 0, transformOrigin: 'top' },
+        {
+          scaleY: 1,
+          duration: 1.2,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.chronology-list', start: 'top 80%' },
+        }
+      )
+      gsap.fromTo(
         '.chronology-row',
-        { opacity: 0, y: 30, scale: 0.98 },
+        { opacity: 0, x: -50, scale: 0.97 },
         {
           opacity: 1,
-          y: 0,
+          x: 0,
           scale: 1,
-          duration: 0.7,
-          stagger: 0.15,
-          ease: 'power3.out',
-          scrollTrigger: { trigger: '.chronology-list', start: 'top 75%' },
+          duration: 0.75,
+          stagger: 0.2,
+          ease: 'back.out(1.3)',
+          scrollTrigger: { trigger: '.chronology-list', start: 'top 78%' },
         }
       )
     }, containerRef)
@@ -84,19 +96,24 @@ export default function Experience() {
         </div>
 
         {/* Chronological Technical Table / List */}
-        <div className="chronology-list space-y-5">
+        <div className="chronology-list space-y-5 relative">
+          {/* Animated glowing timeline line */}
+          <div className="hidden md:block absolute left-[calc(25%-1px)] top-0 bottom-0 w-px overflow-hidden">
+            <div className="timeline-glow-bar h-full w-full timeline-glow-line rounded-full" />
+          </div>
+
           {CHRONOLOGY.map((item, idx) => {
             const Icon = item.icon
             return (
               <div
                 key={idx}
-                className="chronology-row matte-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-left group"
+                className="chronology-row matte-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-left group lift-card"
               >
                 {/* Left Column: Date and Type */}
                 <div className="md:w-1/4 font-mono text-xs flex flex-col gap-2">
                   <div className="flex items-center gap-2">
                     <div
-                      className="w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110"
+                      className="w-8 h-8 rounded-lg flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-6"
                       style={{ backgroundColor: `${item.accent}20` }}
                     >
                       <Icon className="w-4 h-4" style={{ color: item.accent }} />
@@ -115,7 +132,7 @@ export default function Experience() {
 
                 {/* Middle Column: Title & Entity */}
                 <div className="md:w-2/4">
-                  <h3 className="font-display font-bold text-xl sm:text-2xl text-txt-primary mb-1 group-hover:text-rust transition-colors">
+                  <h3 className="font-display font-bold text-xl sm:text-2xl text-txt-primary mb-1 group-hover:text-rust transition-colors duration-300">
                     {item.role}
                   </h3>
                   <p className="font-mono text-xs text-txt-secondary mb-3">
@@ -128,7 +145,14 @@ export default function Experience() {
 
                 {/* Right Column: Status pill */}
                 <div className="md:w-1/4 md:text-right font-mono text-xs">
-                  <span className="inline-block px-3.5 py-1.5 rounded-full border border-border bg-surface text-txt-muted text-xs">
+                  <span
+                    className="inline-block px-3.5 py-1.5 rounded-full border text-xs transition-all duration-300"
+                    style={{
+                      borderColor: item.accent,
+                      color: item.accent,
+                      backgroundColor: `${item.accent}10`,
+                    }}
+                  >
                     Verified
                   </span>
                 </div>

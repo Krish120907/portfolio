@@ -26,8 +26,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-canvas/95 border-b border-border py-3 shadow-md backdrop-blur-md' : 'bg-transparent py-6'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? 'bg-canvas/90 border-b border-border py-3 shadow-[0_4px_24px_rgba(0,0,0,0.4)] backdrop-blur-xl'
+          : 'bg-transparent py-6'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
@@ -58,14 +60,18 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`font-mono text-xs tracking-wider transition-all duration-200 relative py-1 ${
-                  isActive ? 'text-cobalt font-bold scale-105' : 'text-txt-secondary hover:text-txt-primary'
+                className={`font-mono text-xs tracking-wider transition-all duration-250 relative py-1 ${
+                  isActive
+                    ? 'text-cobalt font-bold'
+                    : 'text-txt-secondary hover:text-txt-primary'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-cobalt rounded-full shadow-[0_0_8px_rgba(58,134,200,0.5)]" />
-                )}
+                <span
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-cobalt to-rust rounded-full transition-all duration-350 ${
+                    isActive ? 'w-full shadow-[0_0_10px_rgba(58,134,200,0.5)]' : 'w-0'
+                  }`}
+                />
               </a>
             )
           })}
