@@ -68,7 +68,7 @@ export default function Navbar() {
               >
                 {item.label}
                 <span
-                  className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-cobalt to-rust rounded-full transition-all duration-350 ${
+                  className={`absolute -bottom-1 left-0 h-0.5 bg-cobalt rounded-full transition-all duration-350 ${
                     isActive ? 'w-full shadow-[0_0_10px_rgba(58,134,200,0.5)]' : 'w-0'
                   }`}
                 />
