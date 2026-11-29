@@ -24,20 +24,20 @@ export default function ProjectCarousel() {
 
   return (
     <div
-      className="matte-panel p-6 sm:p-10 relative overflow-hidden"
+      className="matte-panel p-6 sm:p-10 relative overflow-hidden border-l-4 border-l-cobalt"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Index Tab Row */}
       <div className="flex flex-wrap items-center justify-between pb-6 mb-8 border-b border-border gap-4">
         <div className="flex items-center gap-2.5">
-          <Layers className="w-4 h-4 text-rust" />
+          <Layers className="w-4 h-4 text-cobalt" />
           <span className="font-mono text-xs uppercase tracking-wider text-txt-primary font-bold">
             Curated Highlights (0{activeIndex + 1} of 0{count})
           </span>
         </div>
 
-        {/* Rounded Navigation Selector */}
+        {/* Rounded Navigation Selector with Cobalt & Rust distinction */}
         <div className="flex items-center gap-2 font-mono text-xs">
           {pinnedProjects.map((p, idx) => (
             <button
@@ -45,8 +45,8 @@ export default function ProjectCarousel() {
               onClick={() => setActiveIndex(idx)}
               className={`px-3.5 py-1.5 rounded-full border transition-all ${
                 activeIndex === idx
-                  ? 'border-rust bg-rust text-white font-bold scale-105 shadow-sm'
-                  : 'border-border text-txt-muted hover:text-txt-primary hover:border-txt-muted'
+                  ? 'border-cobalt bg-cobalt text-white font-bold scale-105 shadow-[0_4px_12px_rgba(58,134,200,0.35)]'
+                  : 'border-border text-txt-muted hover:text-txt-primary hover:border-cobalt/50'
               }`}
             >
               0{idx + 1} {p.name}
@@ -55,13 +55,13 @@ export default function ProjectCarousel() {
         </div>
       </div>
 
-      {/* Main Showcase Grid (Asymmetrical 2 columns) */}
+      {/* Main Showcase Grid */}
       <div className="grid lg:grid-cols-12 gap-8 items-start text-left">
         {/* Left Column: Title & Specs */}
         <div className="lg:col-span-8 flex flex-col justify-between">
           <div>
-            <div className="flex items-center gap-3 font-mono text-xs text-ochre mb-3">
-              <span className="font-semibold">System Architecture</span>
+            <div className="flex items-center gap-3 font-mono text-xs text-cobalt mb-3 font-semibold">
+              <span>System Architecture</span>
               <span className="text-border">•</span>
               <span className="text-txt-muted">Production Grade</span>
             </div>
@@ -80,7 +80,7 @@ export default function ProjectCarousel() {
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="font-mono text-xs px-3.5 py-1 bg-surface border border-border rounded-full text-txt-secondary"
+                className="font-mono text-xs px-3.5 py-1 bg-surface border border-border rounded-full text-txt-secondary hover:border-cobalt/40 hover:text-cobalt transition-colors"
               >
                 {tag}
               </span>
@@ -91,7 +91,7 @@ export default function ProjectCarousel() {
         {/* Right Column: Actions & Technical Snapshot */}
         <div className="lg:col-span-4 bg-surface p-6 border border-border rounded-xl flex flex-col justify-between gap-6">
           <div className="font-mono text-xs space-y-3">
-            <span className="text-txt-muted block uppercase tracking-wider pb-2 border-b border-border font-semibold">
+            <span className="text-cobalt block uppercase tracking-wider pb-2 border-b border-border font-bold">
               Project Telemetry
             </span>
             <div className="flex justify-between">
@@ -104,7 +104,7 @@ export default function ProjectCarousel() {
             </div>
             <div className="flex justify-between">
               <span className="text-txt-muted">Inspection</span>
-              <span className="text-ochre">Available</span>
+              <span className="text-cobalt font-medium">Available</span>
             </div>
           </div>
 
@@ -113,7 +113,7 @@ export default function ProjectCarousel() {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-4 bg-rust hover:bg-clay text-white font-bold text-center tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 hover:scale-105 shadow-sm"
+              className="w-full py-3.5 px-4 bg-rust hover:bg-clay text-white font-bold text-center tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 hover:scale-105 shadow-[0_4px_16px_rgba(217,104,70,0.3)]"
             >
               <GithubIcon className="w-4 h-4" />
               Launch on GitHub
@@ -121,7 +121,7 @@ export default function ProjectCarousel() {
             </a>
             <div className="flex items-center justify-between text-[11px] text-txt-muted px-1">
               <span className="flex items-center gap-1.5">
-                {isPaused ? <Pause className="w-3 h-3 text-ochre" /> : <Play className="w-3 h-3 text-sage" />}
+                {isPaused ? <Pause className="w-3 h-3 text-ochre" /> : <Play className="w-3 h-3 text-cobalt" />}
                 {isPaused ? 'Paused' : 'Auto-cycling'}
               </span>
               <span>Hover to pause</span>
@@ -130,10 +130,10 @@ export default function ProjectCarousel() {
         </div>
       </div>
 
-      {/* Progress Line */}
+      {/* Progress Line in Cobalt */}
       <div className="w-full bg-border h-1 rounded-full mt-8 overflow-hidden">
         <div
-          className="bg-rust h-full rounded-full transition-all duration-500 ease-out"
+          className="bg-cobalt h-full rounded-full transition-all duration-500 ease-out shadow-[0_0_8px_rgba(58,134,200,0.6)]"
           style={{ width: `${((activeIndex + 1) / count) * 100}%` }}
         />
       </div>

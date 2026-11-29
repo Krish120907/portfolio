@@ -13,10 +13,12 @@ const config: Config = {
         'border-active': '#444a5b',
 
         // Solid matte accents - strictly no neon, no glassy sheen
-        rust: '#d96846',        // matte terra cotta / rust
+        rust: '#d96846',        // matte terra cotta / rust (Warm focal)
         clay: '#c85a32',        // deep clay
-        sage: '#78927a',        // matte muted sage / moss green
-        ochre: '#d4a359',       // matte warm ochre / mustard
+        cobalt: '#3a86c8',      // matte vivid cobalt / cerulean blue (Prominent Triadic Counter-Highlight)
+        'cobalt-deep': '#2a6496',
+        sage: '#78927a',        // matte muted sage / moss green (Subtle supporting)
+        ochre: '#d4a359',       // matte warm ochre / mustard (Warm secondary)
         slate: '#60728c',       // matte dusk steel blue
 
         // High contrast editorial text

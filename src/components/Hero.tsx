@@ -59,7 +59,7 @@ export default function Hero() {
         .fromTo(rightColRef.current, { opacity: 0, x: 70, scale: 0.9 }, { opacity: 1, x: 0, scale: 1, duration: 1.1 }, '-=0.7')
         .fromTo('.stat-box', { opacity: 0, y: 40, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.12, ease: 'back.out(1.5)' }, '-=0.5')
 
-      // Scroll Scrub Flight: As you scroll down out of hero, telemetry shifts & morphs gracefully into next section
+      // Scroll Scrub Flight
       gsap.to(rightColRef.current, {
         y: 120,
         x: -20,
@@ -110,7 +110,7 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-screen pt-32 pb-20 px-6 sm:px-10 flex flex-col justify-center border-b border-border tech-grid overflow-hidden"
     >
-      {/* Background Section Watermark with scroll scrub drift */}
+      {/* Background Section Watermark */}
       <div className="absolute top-12 -right-10 watermark-text select-none hero-watermark">
         ENGINEER
       </div>
@@ -118,25 +118,27 @@ export default function Hero() {
       <div className="max-w-7xl mx-auto w-full relative z-10 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Left Column: Hero Title & Editorial Bio */}
         <div ref={leftColRef} className="lg:col-span-7 flex flex-col items-start text-left will-change-transform">
-          {/* Status badge */}
-          <div className="hero-tag inline-flex items-center gap-3 px-4 py-2 bg-panel border border-border rounded-full font-mono text-xs text-txt-secondary mb-8 shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-sage animate-ping" />
+          {/* Status badge with prominent cobalt accents */}
+          <div className="hero-tag inline-flex items-center gap-3 px-4 py-2 bg-panel border border-border hover:border-cobalt/50 rounded-full font-mono text-xs text-txt-secondary mb-8 shadow-sm transition-colors">
+            <span className="w-2.5 h-2.5 rounded-full bg-cobalt animate-ping" />
             <span className="text-txt-primary font-semibold">Available for Opportunities</span>
             <span className="text-border">•</span>
-            <span>Computer Engineering at SPPU</span>
+            <span className="text-cobalt font-medium">Computer Engineering at SPPU</span>
           </div>
 
           {/* Main Giant Display Typography */}
           <div className="overflow-hidden mb-6">
             <h1 className="font-display font-extrabold text-5xl sm:text-7xl xl:text-8xl tracking-tight text-txt-primary leading-[0.95]">
               <span className="block hero-title-line">KRISH</span>
-              <span className="block hero-title-line text-rust">MAURYA.</span>
+              <span className="block hero-title-line text-rust">
+                MAURYA<span className="text-cobalt">.</span>
+              </span>
             </h1>
           </div>
 
-          {/* Typewriter role banner */}
-          <div className="hero-spec w-full font-mono text-xs sm:text-sm tracking-wider text-ochre bg-panel/70 border border-border rounded-xl px-4 py-3 mb-8">
-            <span className="text-rust mr-2">&gt;</span>
+          {/* Typewriter role banner with cobalt border highlight */}
+          <div className="hero-spec w-full font-mono text-xs sm:text-sm tracking-wider text-ochre bg-panel/70 border border-border hover:border-cobalt/40 rounded-xl px-4 py-3 mb-8 transition-colors">
+            <span className="text-cobalt font-bold mr-2">&gt;</span>
             <span className="terminal-cursor text-txt-primary font-medium">{typedText}</span>
           </div>
 
@@ -146,11 +148,11 @@ export default function Hero() {
             Inspired by Linus Torvalds’ ethos: <em className="text-txt-primary not-italic font-semibold">“Talk is cheap. Show me the code.”</em>
           </p>
 
-          {/* Action buttons with dynamic pulse on hover */}
+          {/* Action buttons: Highlighting with both Rust & Cobalt */}
           <div className="hero-spec flex flex-wrap gap-4 items-center font-mono text-xs">
             <a
               href="#projects"
-              className="px-7 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl flex items-center gap-2.5 transition-all shadow-md hover:scale-105 active:scale-95"
+              className="px-7 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl flex items-center gap-2.5 transition-all shadow-[0_4px_16px_rgba(217,104,70,0.3)] hover:scale-105 active:scale-95"
             >
               Explore Projects
               <ArrowDown className="w-4 h-4 animate-bounce" />
@@ -159,7 +161,7 @@ export default function Hero() {
               href="https://github.com/Krish120907"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-4 bg-panel border border-border hover:border-rust rounded-xl text-txt-primary tracking-wider transition-all flex items-center gap-2.5 hover:scale-105 active:scale-95"
+              className="px-7 py-4 bg-panel border border-border hover:border-cobalt rounded-xl text-txt-primary hover:text-cobalt tracking-wider transition-all flex items-center gap-2.5 hover:scale-105 active:scale-95 hover:shadow-[0_4px_16px_rgba(58,134,200,0.2)]"
             >
               <GithubIcon className="w-4 h-4" />
               GitHub Profile
@@ -175,14 +177,14 @@ export default function Hero() {
             ref={telemetryCardRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            className="stat-box matte-panel p-7 transition-all duration-200"
+            className="stat-box matte-panel p-7 transition-all duration-200 border-t-2 border-t-cobalt"
           >
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted mb-4">
               <span className="flex items-center gap-2 text-txt-secondary font-medium">
-                <Cpu className="w-4 h-4 text-rust animate-spin" style={{ animationDuration: '12s' }} />
+                <Cpu className="w-4 h-4 text-cobalt animate-spin" style={{ animationDuration: '12s' }} />
                 Environment & Core Spec
               </span>
-              <span className="px-2.5 py-0.5 bg-surface rounded-full text-[10px]">Arch & Debian</span>
+              <span className="px-2.5 py-0.5 bg-surface text-cobalt font-semibold border border-cobalt/30 rounded-full text-[10px]">Arch & Debian</span>
             </div>
             <div className="space-y-3 font-mono text-xs">
               <div className="flex justify-between py-1.5 border-b border-border/40">
@@ -199,15 +201,15 @@ export default function Hero() {
               </div>
               <div className="flex justify-between py-1.5">
                 <span className="text-txt-muted">Status</span>
-                <span className="text-sage font-medium flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-sage animate-pulse" />
+                <span className="text-cobalt font-medium flex items-center gap-1.5">
+                  <Activity className="w-3.5 h-3.5 text-cobalt animate-pulse" />
                   Active Development
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Bento Card 2: Innovation Highlights with floating badge */}
+          {/* Bento Card 2: Innovation Highlights */}
           <div className="grid grid-cols-2 gap-4">
             <div className="stat-box matte-panel p-5 group hover:border-rust transition-colors">
               <div className="flex items-center justify-between mb-2">
@@ -217,12 +219,12 @@ export default function Hero() {
               <span className="font-display font-extrabold text-2xl text-rust">SIH R2</span>
               <p className="text-xs text-txt-secondary mt-1">Smart India Hackathon Participant</p>
             </div>
-            <div className="stat-box matte-panel p-5 group hover:border-ochre transition-colors">
+            <div className="stat-box matte-panel p-5 group hover:border-cobalt transition-colors">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-mono text-xs text-txt-muted">Research</span>
-                <Sparkles className="w-4 h-4 text-ochre group-hover:scale-125 transition-transform" />
+                <Sparkles className="w-4 h-4 text-cobalt group-hover:scale-125 transition-transform" />
               </div>
-              <span className="font-display font-extrabold text-2xl text-ochre">Avishkar</span>
+              <span className="font-display font-extrabold text-2xl text-cobalt">Avishkar</span>
               <p className="text-xs text-txt-secondary mt-1">University Level Research Meet</p>
             </div>
           </div>
@@ -230,14 +232,14 @@ export default function Hero() {
           {/* Bento Card 3: Interactive Link Tile */}
           <div className="stat-box matte-panel matte-panel-interactive p-6 flex items-center justify-between group">
             <div>
-              <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">Featured Initiative</span>
-              <span className="font-display font-bold text-lg text-txt-primary group-hover:text-rust transition-colors">ChalSmooth Navigation</span>
+              <span className="font-mono text-[10px] text-cobalt uppercase tracking-wider block mb-0.5 font-semibold">Featured Initiative</span>
+              <span className="font-display font-bold text-lg text-txt-primary group-hover:text-cobalt transition-colors">ChalSmooth Navigation</span>
             </div>
             <a
               href="https://github.com/Krish120907/ChalSmooth"
               target="_blank"
               rel="noopener noreferrer"
-              className="w-11 h-11 bg-surface border border-border rounded-xl group-hover:border-rust flex items-center justify-center text-txt-primary group-hover:text-rust transition-all group-hover:scale-110 group-hover:rotate-12"
+              className="w-11 h-11 bg-surface border border-border rounded-xl group-hover:border-cobalt group-hover:bg-cobalt/10 flex items-center justify-center text-txt-primary group-hover:text-cobalt transition-all group-hover:scale-110 group-hover:rotate-12 shadow-sm"
               aria-label="View ChalSmooth on GitHub"
             >
               <ArrowUpRight className="w-5 h-5" />

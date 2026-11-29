@@ -31,16 +31,16 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
-        {/* Monogram branding */}
+        {/* Monogram branding with prominent cobalt focus ring */}
         <a href="#hero" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 bg-panel border border-border rounded-xl group-hover:border-rust flex items-center justify-center transition-all group-hover:scale-105">
-            <span className="font-display font-extrabold text-lg text-txt-primary group-hover:text-rust transition-colors">
+          <div className="w-10 h-10 bg-panel border border-border rounded-xl group-hover:border-cobalt flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(58,134,200,0.25)]">
+            <span className="font-display font-extrabold text-lg text-txt-primary group-hover:text-cobalt transition-colors">
               KM
             </span>
           </div>
           <div className="hidden sm:flex flex-col text-left">
             <span className="font-mono text-xs uppercase tracking-widest text-txt-primary font-semibold flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5 text-rust" />
+              <Terminal className="w-3.5 h-3.5 text-cobalt" />
               Krish Maurya
             </span>
             <span className="font-mono text-[11px] text-txt-muted">
@@ -59,12 +59,12 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 className={`font-mono text-xs tracking-wider transition-all duration-200 relative py-1 ${
-                  isActive ? 'text-rust font-bold scale-105' : 'text-txt-secondary hover:text-txt-primary'
+                  isActive ? 'text-cobalt font-bold scale-105' : 'text-txt-secondary hover:text-txt-primary'
                 }`}
               >
                 {item.label}
                 {isActive && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-rust rounded-full" />
+                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-cobalt rounded-full shadow-[0_0_8px_rgba(58,134,200,0.5)]" />
                 )}
               </a>
             )
@@ -77,7 +77,7 @@ export default function Navbar() {
             href="https://github.com/Krish120907"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 bg-panel border border-border rounded-full hover:border-rust text-txt-secondary hover:text-txt-primary transition-all flex items-center gap-2 hover:scale-105"
+            className="px-4 py-2 bg-panel border border-border rounded-full hover:border-cobalt text-txt-secondary hover:text-txt-primary transition-all flex items-center gap-2 hover:scale-105"
           >
             <GithubIcon className="w-4 h-4 text-txt-secondary" />
             GitHub
@@ -86,7 +86,7 @@ export default function Navbar() {
             href="https://www.linkedin.com/in/krish-satyprakash-maurya/"
             target="_blank"
             rel="noopener noreferrer"
-            className="px-4 py-2 bg-rust border border-rust rounded-full text-white font-medium hover:bg-clay transition-all flex items-center gap-2 hover:scale-105 shadow-sm"
+            className="px-4 py-2 bg-cobalt hover:bg-cobalt-deep border border-cobalt rounded-full text-white font-medium transition-all flex items-center gap-2 hover:scale-105 shadow-[0_4px_14px_rgba(58,134,200,0.3)]"
           >
             <LinkedinIcon className="w-4 h-4" />
             LinkedIn
@@ -99,7 +99,7 @@ export default function Navbar() {
           className="lg:hidden p-2 text-txt-secondary hover:text-txt-primary"
           aria-label="Toggle navigation"
         >
-          {mobileOpen ? <X className="w-6 h-6 text-rust" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-6 h-6 text-cobalt" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
@@ -111,7 +111,7 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="font-mono text-sm text-txt-secondary hover:text-rust tracking-wider py-1.5 border-b border-border/50"
+              className="font-mono text-sm text-txt-secondary hover:text-cobalt tracking-wider py-1.5 border-b border-border/50"
             >
               {item.label}
             </a>
@@ -120,7 +120,7 @@ export default function Navbar() {
             <a href="https://github.com/Krish120907" target="_blank" rel="noopener noreferrer" className="text-rust flex items-center gap-1.5">
               <GithubIcon className="w-4 h-4" /> GitHub <ArrowUpRight className="w-3 h-3" />
             </a>
-            <a href="https://www.linkedin.com/in/krish-satyprakash-maurya/" target="_blank" rel="noopener noreferrer" className="text-ochre flex items-center gap-1.5">
+            <a href="https://www.linkedin.com/in/krish-satyprakash-maurya/" target="_blank" rel="noopener noreferrer" className="text-cobalt flex items-center gap-1.5">
               <LinkedinIcon className="w-4 h-4" /> LinkedIn <ArrowUpRight className="w-3 h-3" />
             </a>
           </div>
