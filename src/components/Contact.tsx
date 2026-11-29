@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Mail, Phone, ArrowUpRight, Send } from 'lucide-react'
+import { Mail, MapPin, ArrowUpRight, Send, MessageSquare } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './icons/BrandIcons'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -62,7 +62,7 @@ export default function Contact() {
                 <Mail className="w-4 h-4 text-ochre" />
                 Direct Email Channel
               </span>
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-txt-primary mb-4">
+              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-txt-primary mb-4 break-words">
                 krishmaurya7156@gmail.com
               </h3>
               <p className="text-txt-secondary text-sm sm:text-base max-w-xl leading-relaxed mb-8">
@@ -99,20 +99,20 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="matte-panel matte-panel-interactive p-6 flex items-center justify-between group"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-rust group-hover:border-rust transition-all group-hover:scale-105">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-rust group-hover:border-rust transition-all group-hover:scale-105 flex-shrink-0">
                   <GithubIcon className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">
                     Source Code
                   </span>
-                  <span className="font-display font-bold text-base text-txt-primary group-hover:text-rust transition-colors">
+                  <span className="font-display font-bold text-base text-txt-primary group-hover:text-rust transition-colors truncate block">
                     GitHub Profile
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-rust transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-rust transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 ml-2" />
             </a>
 
             <a
@@ -121,35 +121,36 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="matte-panel matte-panel-interactive p-6 flex items-center justify-between group"
             >
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-ochre group-hover:border-ochre transition-all group-hover:scale-105">
+              <div className="flex items-center gap-3.5 min-w-0">
+                <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted group-hover:text-ochre group-hover:border-ochre transition-all group-hover:scale-105 flex-shrink-0">
                   <LinkedinIcon className="w-5 h-5" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-0.5">
                     Professional Network
                   </span>
-                  <span className="font-display font-bold text-base text-txt-primary group-hover:text-ochre transition-colors">
+                  <span className="font-display font-bold text-base text-txt-primary group-hover:text-ochre transition-colors truncate block">
                     LinkedIn Network
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-ochre transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-4 h-4 text-txt-muted group-hover:text-ochre transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 flex-shrink-0 ml-2" />
             </a>
 
             <div className="matte-panel p-6 flex items-start gap-3.5">
               <div className="w-11 h-11 rounded-xl bg-surface border border-border flex items-center justify-center text-txt-muted flex-shrink-0">
-                <Phone className="w-5 h-5 text-sage" />
+                <MapPin className="w-5 h-5 text-sage" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <span className="font-mono text-[10px] text-txt-muted uppercase tracking-wider block mb-1">
-                  Telephone & WhatsApp
+                  Location & Availability
                 </span>
                 <span className="font-mono text-sm text-txt-primary font-semibold block">
-                  +91 8623007987
-                </span>
-                <span className="font-mono text-[11px] text-txt-muted mt-0.5 block">
                   Pune, Maharashtra, India
+                </span>
+                <span className="font-mono text-[11px] text-sage mt-0.5 flex items-center gap-1.5">
+                  <MessageSquare className="w-3 h-3" />
+                  Remote & Hybrid Ready
                 </span>
               </div>
             </div>
