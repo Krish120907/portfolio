@@ -1,0 +1,6 @@
+# Allow all search engine crawlers
+User-agent: *
+Allow: /
+
+# Sitemap link
+Sitemap: https://krishmaurya.vercel.app/sitemap.xml
