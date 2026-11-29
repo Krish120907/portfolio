@@ -5,37 +5,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        base: '#0a0a0f',
-        surface: '#141420',
-        elevated: '#1e1e2e',
-        'accent-indigo': '#6c63ff',
-        'accent-cyan': '#00b4d8',
-        'accent-amber': '#f4a261',
-        'text-primary': '#e2e8f0',
-        'text-muted': '#94a3b8',
+        // Matte dark background hierarchy
+        canvas: '#0f1013',      // deep matte obsidian
+        panel: '#16181d',       // solid matte slate-black
+        surface: '#1e2128',     // elevated matte graphite
+        border: '#2a2e39',      // refined subtle border
+        'border-active': '#444a5b',
+
+        // Solid matte accents - strictly no neon, no glassy sheen
+        rust: '#d96846',        // matte terra cotta / rust
+        clay: '#c85a32',        // deep clay
+        sage: '#78927a',        // matte muted sage / moss green
+        ochre: '#d4a359',       // matte warm ochre / mustard
+        slate: '#60728c',       // matte dusk steel blue
+
+        // High contrast editorial text
+        'txt-primary': '#f1f2f6',
+        'txt-secondary': '#a0a6b5',
+        'txt-muted': '#686e7e',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        display: ['"Syne"', '"Space Grotesk"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
-      },
-      backgroundImage: {
-        'gradient-indigo-cyan': 'linear-gradient(135deg, #6c63ff, #00b4d8)',
-        'gradient-indigo-amber': 'linear-gradient(135deg, #6c63ff, #f4a261)',
-      },
-      animation: {
-        'gradient-shift': 'gradientShift 4s ease infinite',
-        'float': 'float 6s ease-in-out infinite',
-        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
-      keyframes: {
-        gradientShift: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-20px)' },
-        },
       },
     },
   },

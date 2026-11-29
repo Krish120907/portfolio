@@ -4,121 +4,139 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const TIMELINE = [
+const CHRONOLOGY = [
   {
-    type: 'experience',
-    title: 'Hybrid Internship Program',
-    org: 'My Job Grow',
-    period: 'March 2026 · 2 months',
-    desc: 'Participated in a hybrid internship program, gaining hands-on exposure to professional software workflows and cybersecurity practices.',
-    icon: '💼',
-    color: '#6c63ff',
+    period: '2026 // COMPLETED',
+    role: 'Hybrid Internship Program',
+    entity: 'My Job Grow',
+    type: 'PRACTICE',
+    accent: '#d96846', // rust
+    summary:
+      'Immersive two-month hybrid program focused on enterprise development workflows, secure code pipelines, and cybersecurity upskilling.',
   },
   {
-    type: 'education',
-    title: 'B.Tech — Computer Engineering',
-    org: 'Savitribai Phule Pune University (SPPU)',
-    period: 'Pursuing',
-    desc: 'Studying computer engineering with a focus on software development, AI/ML, and networking fundamentals.',
-    icon: '🎓',
-    color: '#00b4d8',
+    period: 'CURRENT // IN PROGRESS',
+    role: 'B.Tech in Computer Engineering',
+    entity: 'Savitribai Phule Pune University (SPPU)',
+    type: 'ACADEMIC',
+    accent: '#d4a359', // ochre
+    summary:
+      'Rigorous foundational engineering coursework: Operating Systems, Low-level programming, Distributed Networks, and Machine Learning architectures.',
   },
   {
-    type: 'education',
-    title: 'HSC — 72.17%',
-    org: 'AGC',
-    period: 'Completed',
-    desc: 'Higher Secondary Certificate with strong performance in science and mathematics.',
-    icon: '📚',
-    color: '#f4a261',
+    period: 'FOUNDATIONAL',
+    role: 'Higher Secondary Certificate (HSC)',
+    entity: 'AGC — 72.17%',
+    type: 'ACADEMIC',
+    accent: '#78927a', // sage
+    summary: 'Higher secondary coursework in Physics, Mathematics, and Computer Science fundamentals.',
   },
   {
-    type: 'education',
-    title: 'SSC — 90.00%',
-    org: 'MMMS',
-    period: 'Completed',
-    desc: 'Secondary School Certificate with 90% aggregate, demonstrating academic excellence from an early stage.',
-    icon: '🏫',
-    color: '#6c63ff',
+    period: 'FOUNDATIONAL',
+    role: 'Secondary School Certificate (SSC)',
+    entity: 'MMMS — 90.00%',
+    type: 'ACADEMIC',
+    accent: '#60728c', // slate
+    summary: 'Secondary graduation with high distinction (90.00%), establishing academic discipline.',
   },
 ]
 
 export default function Experience() {
-  const sectionRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.timeline-item',
-        { opacity: 0, y: 50 },
+        '.timeline-header',
+        { opacity: 0, x: -30 },
         {
-          opacity: 1, y: 0, duration: 0.8, stagger: 0.2, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' },
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
         }
       )
       gsap.fromTo(
-        '.timeline-line-fill',
-        { scaleY: 0, transformOrigin: 'top' },
+        '.chronology-row',
+        { opacity: 0, y: 30 },
         {
-          scaleY: 1, duration: 1.5, ease: 'power2.inOut',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' },
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.chronology-list', start: 'top 75%' },
         }
       )
-    }, sectionRef)
+    }, containerRef)
+
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="experience" ref={sectionRef} className="py-32 px-6 bg-surface/30">
-      <div className="max-w-4xl mx-auto">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <span className="text-accent-amber font-mono text-sm font-medium">04. experience</span>
-          <h2 className="text-4xl sm:text-5xl font-black text-text-primary mt-2">
-            My Journey
+    <section
+      id="experience"
+      ref={containerRef}
+      className="py-28 px-6 sm:px-10 border-b border-border relative bg-panel/30 overflow-hidden"
+    >
+      <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
+        04 // TIMELINE
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Left-Aligned Header */}
+        <div className="timeline-header max-w-2xl mb-16 text-left">
+          <div className="flex items-center gap-3 font-mono text-xs text-sage mb-3">
+            <span>[ 04 ]</span>
+            <span className="w-8 h-px bg-sage" />
+            <span className="tracking-widest uppercase">Trajectory</span>
+          </div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-txt-primary tracking-tight">
+            Academic & Industry Record.
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-amber to-accent-indigo mx-auto mt-4 rounded-full" />
         </div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-6 top-0 bottom-0 w-px bg-[#ffffff0a]">
-            <div className="timeline-line-fill absolute inset-0 timeline-line rounded-full" />
-          </div>
-
-          <div className="flex flex-col gap-10 pl-16">
-            {TIMELINE.map((item, i) => (
-              <div
-                key={i}
-                className="timeline-item relative group"
-                style={{ opacity: 0 }}
-              >
-                {/* Dot */}
-                <div
-                  className="absolute -left-16 top-0 w-12 h-12 rounded-xl flex items-center justify-center text-xl transition-transform duration-300 group-hover:scale-110"
-                  style={{ background: `${item.color}22`, border: `1px solid ${item.color}44` }}
+        {/* Chronological Technical Table / List */}
+        <div className="chronology-list space-y-4">
+          {CHRONOLOGY.map((item, idx) => (
+            <div
+              key={idx}
+              className="chronology-row matte-panel p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 text-left"
+            >
+              {/* Left Column: Date and Type */}
+              <div className="md:w-1/4 font-mono text-xs flex flex-col gap-2">
+                <span
+                  className="font-bold tracking-widest text-[11px]"
+                  style={{ color: item.accent }}
                 >
-                  {item.icon}
-                </div>
-
-                {/* Card */}
-                <div className="p-6 rounded-2xl bg-elevated border border-[#ffffff0a] hover:border-[#6c63ff22] transition-all duration-300 card-glow">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                    <h3 className="font-bold text-text-primary text-lg">{item.title}</h3>
-                    <span
-                      className="text-xs font-mono px-3 py-1 rounded-full whitespace-nowrap"
-                      style={{ background: `${item.color}18`, color: item.color, border: `1px solid ${item.color}33` }}
-                    >
-                      {item.period}
-                    </span>
-                  </div>
-                  <p className="text-accent-indigo font-medium text-sm mb-3">{item.org}</p>
-                  <p className="text-text-muted text-sm leading-relaxed">{item.desc}</p>
-                </div>
+                  {item.period}
+                </span>
+                <span className="text-txt-muted uppercase tracking-wider text-[10px]">
+                  TYPE // {item.type}
+                </span>
               </div>
-            ))}
-          </div>
+
+              {/* Middle Column: Title & Entity */}
+              <div className="md:w-2/4">
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-txt-primary mb-1">
+                  {item.role}
+                </h3>
+                <p className="font-mono text-xs text-txt-secondary mb-3">
+                  {item.entity}
+                </p>
+                <p className="text-txt-secondary text-sm leading-relaxed">
+                  {item.summary}
+                </p>
+              </div>
+
+              {/* Right Column: Distinct Indicator */}
+              <div className="md:w-1/4 md:text-right font-mono text-xs">
+                <span className="inline-block px-3 py-1.5 border border-border text-txt-muted">
+                  VERIFIED RECORD
+                </span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

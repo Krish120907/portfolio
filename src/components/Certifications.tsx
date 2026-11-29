@@ -4,89 +4,102 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const CERTS = [
-  {
-    title: 'Cybersecurity Upskilling Course',
-    issuer: 'My Job Grow',
-    icon: '🔒',
-    color: '#6c63ff',
-  },
-  {
-    title: 'Crash Course on Python',
-    issuer: 'Google / Coursera',
-    icon: '🐍',
-    color: '#00b4d8',
-  },
+const ACHIEVEMENTS = [
   {
     title: 'Smart India Hackathon (SIH)',
-    issuer: 'Round 2 Participant',
-    icon: '🏆',
-    color: '#f4a261',
+    role: 'Round 2 Participant',
+    field: 'National Innovation',
+    code: 'ACH-01',
+    accent: '#d96846', // rust
   },
   {
     title: 'Avishkar Research Competition',
-    issuer: 'University-Level Participant',
-    icon: '🔬',
-    color: '#6c63ff',
+    role: 'University-Level Participant',
+    field: 'Applied Research & Prototyping',
+    code: 'ACH-02',
+    accent: '#d4a359', // ochre
+  },
+  {
+    title: 'Crash Course on Python',
+    role: 'Google / Coursera Certified',
+    field: 'Systems & Algorithmic Scripting',
+    code: 'CRT-01',
+    accent: '#78927a', // sage
+  },
+  {
+    title: 'Cybersecurity Upskilling Course',
+    role: 'My Job Grow',
+    field: 'Information Assurance & Threat Analysis',
+    code: 'CRT-02',
+    accent: '#60728c', // slate
   },
 ]
 
 export default function Certifications() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const trackRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.cert-card',
-        { opacity: 0, scale: 0.85 },
+        '.achieve-card',
+        { opacity: 0, y: 30 },
         {
-          opacity: 1, scale: 1, duration: 0.6, stagger: 0.12, ease: 'back.out(1.4)',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 75%' },
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.12,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
         }
       )
-    }, sectionRef)
+    }, containerRef)
+
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="certifications" ref={sectionRef} className="py-32 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <span className="text-accent-cyan font-mono text-sm font-medium">05. achievements</span>
-          <h2 className="text-4xl sm:text-5xl font-black text-text-primary mt-2">
-            Certifications & Achievements
-          </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-cyan to-accent-amber mx-auto mt-4 rounded-full" />
+    <section
+      ref={containerRef}
+      className="py-24 px-6 sm:px-10 border-b border-border relative overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto relative z-10 text-left">
+        <div className="flex items-center gap-3 font-mono text-xs text-rust mb-3">
+          <span>[ 05 ]</span>
+          <span className="w-8 h-px bg-rust" />
+          <span className="tracking-widest uppercase">Validated Accomplishments</span>
         </div>
+        <h2 className="font-display font-extrabold text-2xl sm:text-4xl text-txt-primary tracking-tight mb-12">
+          Recognitions & Credentials.
+        </h2>
 
-        <div ref={trackRef} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {CERTS.map((cert, i) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {ACHIEVEMENTS.map((item) => (
             <div
-              key={i}
-              className="cert-card group p-6 rounded-2xl bg-elevated border border-[#ffffff0a] hover:border-[#6c63ff33] transition-all duration-300 card-glow flex flex-col gap-4"
-              style={{ opacity: 0 }}
+              key={item.code}
+              className="achieve-card matte-panel p-6 flex flex-col justify-between"
             >
-              {/* Icon */}
-              <div
-                className="w-14 h-14 rounded-xl flex items-center justify-center text-2xl transition-transform duration-300 group-hover:scale-110"
-                style={{ background: `${cert.color}22`, border: `1px solid ${cert.color}44` }}
-              >
-                {cert.icon}
-              </div>
-
-              {/* Content */}
               <div>
-                <h3 className="font-bold text-text-primary text-sm leading-snug mb-1">{cert.title}</h3>
-                <p className="text-text-muted text-xs">{cert.issuer}</p>
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-border font-mono text-xs">
+                  <span className="text-txt-muted">{item.code}</span>
+                  <span
+                    className="w-2 h-2 rounded-full"
+                    style={{ backgroundColor: item.accent }}
+                  />
+                </div>
+                <h3 className="font-display font-bold text-lg text-txt-primary mb-2 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="font-mono text-xs text-rust font-semibold mb-1">
+                  {item.role}
+                </p>
+                <p className="text-xs text-txt-secondary">
+                  {item.field}
+                </p>
               </div>
 
-              {/* Accent line */}
-              <div
-                className="h-0.5 rounded-full mt-auto transition-all duration-300 group-hover:w-full"
-                style={{ background: `linear-gradient(to right, ${cert.color}, transparent)`, width: '40%' }}
-              />
+              <div className="pt-6 font-mono text-[10px] text-txt-muted uppercase tracking-wider">
+                STATUS // VERIFIED
+              </div>
             </div>
           ))}
         </div>

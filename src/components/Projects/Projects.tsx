@@ -8,19 +8,34 @@ import { useGitHubRepos } from '../../hooks/useGitHubRepos'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Projects() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const carouselRef = useRef<HTMLDivElement>(null)
-  const gridRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const { repos, loading } = useGitHubRepos()
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        carouselRef.current,
-        { opacity: 0, y: 60 },
-        { opacity: 1, y: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: carouselRef.current, start: 'top 80%' } }
+        '.projects-header',
+        { opacity: 0, y: 30 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
+        }
       )
-    }, sectionRef)
+      gsap.fromTo(
+        '.carousel-wrap',
+        { opacity: 0, scale: 0.96 },
+        {
+          opacity: 1,
+          scale: 1,
+          duration: 0.8,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.carousel-wrap', start: 'top 75%' },
+        }
+      )
+    }, containerRef)
+
     return () => ctx.revert()
   }, [])
 
@@ -28,77 +43,85 @@ export default function Projects() {
     if (!loading && repos.length > 0) {
       const ctx = gsap.context(() => {
         gsap.fromTo(
-          '.repo-card',
-          { opacity: 0, y: 40 },
+          '.grid-card-item',
+          { opacity: 0, y: 30 },
           {
-            opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out',
-            scrollTrigger: { trigger: gridRef.current, start: 'top 80%' },
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.08,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '.repo-grid-container', start: 'top 80%' },
           }
         )
-      }, sectionRef)
+      }, containerRef)
       return () => ctx.revert()
     }
   }, [loading, repos])
 
   return (
-    <section id="projects" ref={sectionRef} className="py-32 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <span className="text-accent-indigo font-mono text-sm font-medium">03. projects</span>
-          <h2 className="text-4xl sm:text-5xl font-black text-text-primary mt-2">
-            What I've Built
+    <section
+      id="projects"
+      ref={containerRef}
+      className="py-28 px-6 sm:px-10 border-b border-border relative overflow-hidden"
+    >
+      <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
+        03 // INDEX
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Left-Aligned Header */}
+        <div className="projects-header max-w-2xl mb-14 text-left">
+          <div className="flex items-center gap-3 font-mono text-xs text-rust mb-3">
+            <span>[ 03 ]</span>
+            <span className="w-8 h-px bg-rust" />
+            <span className="tracking-widest uppercase">Engineered Work</span>
+          </div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-txt-primary tracking-tight">
+            Codebase & Deployments.
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-indigo to-accent-amber mx-auto mt-4 rounded-full" />
+          <p className="text-txt-secondary text-base mt-4">
+            Curated featured initiatives paired with an automated live sync from GitHub repositories.
+          </p>
         </div>
 
-        {/* Featured carousel */}
-        <div className="mb-6">
-          <h3 className="text-text-muted font-mono text-sm mb-6 flex items-center gap-2">
-            <span className="w-6 h-px bg-accent-indigo" />
-            Featured Projects
-          </h3>
-        </div>
-        <div ref={carouselRef} style={{ opacity: 0 }}>
+        {/* Carousel for Pinned Work */}
+        <div className="carousel-wrap mb-20">
           <ProjectCarousel />
         </div>
 
-        {/* All repos grid */}
-        <div className="mt-24">
-          <h3 className="text-text-muted font-mono text-sm mb-6 flex items-center gap-2">
-            <span className="w-6 h-px bg-accent-cyan" />
-            More on GitHub
-          </h3>
+        {/* Secondary Dynamic Repos Grid */}
+        <div className="repo-grid-container">
+          <div className="flex items-center justify-between pb-4 mb-8 border-b border-border">
+            <div className="flex items-center gap-3 font-mono text-xs text-txt-secondary">
+              <span className="w-2 h-2 bg-sage inline-block" />
+              <span>GITHUB LIVE FEED [API SYNCED]</span>
+            </div>
+            <a
+              href="https://github.com/Krish120907?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono text-xs text-rust hover:text-clay tracking-wider"
+            >
+              BROWSE ALL ON GITHUB ↗
+            </a>
+          </div>
 
           {loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {Array.from({ length: 6 }).map((_, i) => (
-                <div key={i} className="h-36 rounded-xl bg-elevated border border-[#ffffff0a] animate-pulse" />
+                <div key={i} className="h-52 bg-panel border border-border animate-pulse" />
               ))}
             </div>
           ) : (
-            <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {repos.map((repo) => (
-                <div key={repo.id} className="repo-card" style={{ opacity: 0 }}>
+                <div key={repo.id} className="grid-card-item">
                   <RepoCard repo={repo} />
                 </div>
               ))}
             </div>
           )}
-
-          <div className="text-center mt-10">
-            <a
-              href="https://github.com/Krish120907?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-[#6c63ff33] text-text-muted hover:text-text-primary hover:border-accent-indigo transition-all duration-200 text-sm font-medium"
-            >
-              View all repositories
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            </a>
-          </div>
         </div>
       </div>
     </section>

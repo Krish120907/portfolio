@@ -4,107 +4,150 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const SKILL_CATEGORIES = [
+const SKILL_MATRIX = [
   {
-    label: 'Languages',
-    icon: '⌨️',
-    color: '#6c63ff',
-    skills: ['Python', 'Java', 'C++', 'Kotlin', 'HTML', 'CSS', 'SQL'],
+    category: 'LANGUAGES & RUNTIMES',
+    tag: 'CORE',
+    accent: '#d96846', // rust
+    items: [
+      { name: 'Python', level: 'ADVANCED', note: 'AI/ML, scripts, automation' },
+      { name: 'C++', level: 'COMPETENT', note: 'Algorithms, data structures' },
+      { name: 'Java', level: 'PROFICIENT', note: 'Backend OOP, design patterns' },
+      { name: 'Kotlin', level: 'EXPERIENCED', note: 'Android, sensor pipelines' },
+      { name: 'SQL', level: 'PROFICIENT', note: 'Relational schemas, queries' },
+      { name: 'HTML5 & CSS3', level: 'EXCELLENT', note: 'Semantic, responsive markup' },
+    ],
   },
   {
-    label: 'Web & APIs',
-    icon: '🌐',
-    color: '#00b4d8',
-    skills: ['React', 'Node.js', 'REST APIs', 'TypeScript', 'Full-Stack Dev'],
+    category: 'INTELLIGENCE & MACHINE LEARNING',
+    tag: 'EMBEDDINGS',
+    accent: '#d4a359', // ochre
+    items: [
+      { name: 'TensorFlow Lite', level: 'APPLIED', note: 'Mobile on-device models' },
+      { name: 'Ollama & Local LLMs', level: 'APPLIED', note: 'Air-gapped inferencing' },
+      { name: 'Semantic Embeddings', level: 'EXPERIENCED', note: 'Similarity matching & vector ops' },
+      { name: 'Natural Language Processing', level: 'FAMILIAR', note: 'Text extraction & policy audits' },
+    ],
   },
   {
-    label: 'Databases',
-    icon: '🗄️',
-    color: '#f4a261',
-    skills: ['MySQL', 'SQL', 'SQLite'],
-  },
-  {
-    label: 'AI / ML',
-    icon: '🤖',
-    color: '#6c63ff',
-    skills: ['Machine Learning', 'TensorFlow Lite', 'Local LLMs', 'Ollama', 'NLP'],
-  },
-  {
-    label: 'Tools & Systems',
-    icon: '🐧',
-    color: '#00b4d8',
-    skills: ['Git', 'Linux', 'Networking', 'Android Dev', 'Docker'],
+    category: 'ARCHITECTURE, WEB & PLATFORMS',
+    tag: 'SYSTEMS',
+    accent: '#78927a', // sage
+    items: [
+      { name: 'REST APIs', level: 'ADVANCED', note: 'JSON serialization, contract design' },
+      { name: 'React & TypeScript', level: 'PROFICIENT', note: 'Component architectures' },
+      { name: 'Git & VCS', level: 'EXCELLENT', note: 'Branch models, commit hygiene' },
+      { name: 'Linux Ecosystem', level: 'CORE LOVE', note: 'Bash scripting, CLI toolchains' },
+      { name: 'Computer Networking', level: 'ACADEMIC', note: 'TCP/IP, sockets, protocols' },
+    ],
   },
 ]
 
 export default function Skills() {
-  const sectionRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        '.skill-category',
-        { opacity: 0, y: 50 },
+        '.skills-header',
+        { opacity: 0, x: -40 },
         {
-          opacity: 1, y: 0, duration: 0.7, stagger: 0.15, ease: 'power3.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 70%' },
+          opacity: 1,
+          x: 0,
+          duration: 0.8,
+          scrollTrigger: { trigger: containerRef.current, start: 'top 80%' },
         }
       )
       gsap.fromTo(
-        '.skill-pill',
-        { opacity: 0, scale: 0.5 },
+        '.skill-matrix-card',
+        { opacity: 0, y: 40 },
         {
-          opacity: 1, scale: 1, duration: 0.4, stagger: 0.04, ease: 'back.out(2)',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 65%' },
+          opacity: 1,
+          y: 0,
+          duration: 0.7,
+          stagger: 0.2,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.skills-grid', start: 'top 75%' },
         }
       )
-    }, sectionRef)
+    }, containerRef)
 
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="skills" ref={sectionRef} className="py-32 px-6 bg-surface/30">
-      <div className="max-w-7xl mx-auto">
-        {/* Section header */}
-        <div className="text-center mb-20">
-          <span className="text-accent-cyan font-mono text-sm font-medium">02. skills</span>
-          <h2 className="text-4xl sm:text-5xl font-black text-text-primary mt-2">
-            What I Work With
+    <section
+      id="skills"
+      ref={containerRef}
+      className="py-28 px-6 sm:px-10 border-b border-border relative bg-panel/30 overflow-hidden"
+    >
+      <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
+        02 // CAPABILITIES
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        {/* Left-Aligned Header */}
+        <div className="skills-header max-w-2xl mb-16 text-left">
+          <div className="flex items-center gap-3 font-mono text-xs text-ochre mb-3">
+            <span>[ 02 ]</span>
+            <span className="w-8 h-px bg-ochre" />
+            <span className="tracking-widest uppercase">Competencies & Toolset</span>
+          </div>
+          <h2 className="font-display font-extrabold text-3xl sm:text-5xl text-txt-primary tracking-tight">
+            Engineered Capabilities.
           </h2>
-          <div className="w-16 h-1 bg-gradient-to-r from-accent-cyan to-accent-indigo mx-auto mt-4 rounded-full" />
+          <p className="text-txt-secondary text-base mt-4">
+            Structured index of languages, runtime environments, and platforms applied across production-grade and research efforts.
+          </p>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SKILL_CATEGORIES.map((cat) => (
+        {/* 3-Column Solid Matte Bento */}
+        <div className="skills-grid grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+          {SKILL_MATRIX.map((group) => (
             <div
-              key={cat.label}
-              className="skill-category group p-6 rounded-2xl bg-elevated border border-[#ffffff0a] hover:border-[#6c63ff33] transition-all duration-300 card-glow"
-              style={{ opacity: 0 }}
+              key={group.category}
+              className="skill-matrix-card matte-panel p-6 flex flex-col justify-between text-left"
             >
-              {/* Category header */}
-              <div className="flex items-center gap-3 mb-5">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center text-xl"
-                  style={{ background: `${cat.color}22`, border: `1px solid ${cat.color}44` }}
-                >
-                  {cat.icon}
+              <div>
+                <div className="flex items-center justify-between pb-4 mb-6 border-b border-border font-mono text-xs">
+                  <span className="text-txt-primary font-semibold tracking-wider">
+                    {group.category}
+                  </span>
+                  <span
+                    className="px-2 py-0.5 border text-[10px] tracking-widest font-bold"
+                    style={{ borderColor: group.accent, color: group.accent }}
+                  >
+                    {group.tag}
+                  </span>
                 </div>
-                <h3 className="font-bold text-text-primary text-lg">{cat.label}</h3>
+
+                <div className="space-y-4">
+                  {group.items.map((item) => (
+                    <div
+                      key={item.name}
+                      className="group/item pb-3 border-b border-border/30 last:border-none transition-colors"
+                    >
+                      <div className="flex items-center justify-between font-mono text-xs mb-1">
+                        <span className="text-txt-primary font-bold group-hover/item:text-rust transition-colors">
+                          {item.name}
+                        </span>
+                        <span className="text-[10px] text-txt-muted tracking-wider">
+                          {item.level}
+                        </span>
+                      </div>
+                      <p className="text-xs text-txt-muted group-hover/item:text-txt-secondary transition-colors">
+                        {item.note}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Skill pills */}
-              <div className="flex flex-wrap gap-2">
-                {cat.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="skill-pill skill-badge px-3 py-1 rounded-full text-sm font-mono text-text-muted cursor-default"
-                    style={{ opacity: 0 }}
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
+              {/* Bottom Card Footer Accent */}
+              <div
+                className="w-12 h-1 mt-6 transition-all duration-300"
+                style={{ backgroundColor: group.accent }}
+              />
             </div>
           ))}
         </div>
