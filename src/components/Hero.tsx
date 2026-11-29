@@ -99,11 +99,9 @@ export default function Hero() {
         ease: 'back.out(1.6)',
       })
 
-      // --- Scroll: left col drifts up, right col slides down (parallax) ---
+      // --- Scroll: gentle parallax only — no opacity change so content stays visible ---
       gsap.to(rightColRef.current, {
-        y: 120,
-        scale: 0.95,
-        opacity: 0.7,
+        y: 60,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
@@ -114,7 +112,7 @@ export default function Hero() {
       })
 
       gsap.to(leftColRef.current, {
-        y: -70,
+        y: -40,
         ease: 'none',
         scrollTrigger: {
           trigger: containerRef.current,
