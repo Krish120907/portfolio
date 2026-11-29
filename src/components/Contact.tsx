@@ -32,7 +32,7 @@ export default function Contact() {
     <section
       id="contact"
       ref={containerRef}
-      className="py-28 px-6 sm:px-10 border-b border-border relative bg-panel/30 overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-10 border-b border-border relative bg-panel/20 overflow-hidden"
     >
       <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
         CONTACT
@@ -56,13 +56,13 @@ export default function Contact() {
         {/* Asymmetrical Bento Grid with Rounded Surfaces */}
         <div className="grid lg:grid-cols-12 gap-8 items-stretch">
           {/* Main Action Block: 8 cols */}
-          <div className="contact-fade lg:col-span-8 matte-panel p-8 sm:p-12 flex flex-col justify-between">
+          <div className="contact-fade lg:col-span-8 matte-panel p-6 sm:p-12 flex flex-col justify-between">
             <div>
               <span className="font-mono text-xs text-ochre uppercase tracking-wider block mb-4 flex items-center gap-2 font-semibold">
                 <Mail className="w-4 h-4 text-ochre" />
                 Direct Email Channel
               </span>
-              <h3 className="font-display font-extrabold text-2xl sm:text-4xl text-txt-primary mb-4 break-words">
+              <h3 className="font-display font-extrabold text-xl sm:text-4xl text-txt-primary mb-4 break-all sm:break-words">
                 krishmaurya7156@gmail.com
               </h3>
               <p className="text-txt-secondary text-sm sm:text-base max-w-xl leading-relaxed mb-8">
@@ -70,12 +70,12 @@ export default function Contact() {
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-4 font-mono text-xs">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 font-mono text-xs">
               <a
                 href="https://mail.google.com/mail/?view=cm&to=krishmaurya7156@gmail.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl transition-all flex items-center gap-2 hover:scale-105 shadow-md"
+                className="px-6 py-4 bg-rust hover:bg-clay text-white font-bold tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 hover:scale-105 shadow-md"
               >
                 <Send className="w-4 h-4" />
                 Open Gmail Compose
@@ -83,7 +83,7 @@ export default function Contact() {
               </a>
               <a
                 href="mailto:krishmaurya7156@gmail.com"
-                className="px-6 py-4 bg-surface border border-border hover:border-rust text-txt-primary tracking-wider rounded-xl transition-all flex items-center gap-2 hover:scale-105"
+                className="px-6 py-4 bg-surface border border-border hover:border-rust text-txt-primary tracking-wider rounded-xl transition-all flex items-center justify-center gap-2 hover:scale-105"
               >
                 <Mail className="w-4 h-4" />
                 Default Mail Client

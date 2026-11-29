@@ -101,7 +101,7 @@ export default function Skills() {
     <section
       id="skills"
       ref={containerRef}
-      className="py-28 px-6 sm:px-10 border-b border-border relative bg-panel/30 overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-10 border-b border-border relative bg-panel/20 overflow-hidden"
     >
       <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
         CAPABILITIES

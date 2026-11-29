@@ -90,7 +90,7 @@ export default function About() {
     <section
       id="about"
       ref={containerRef}
-      className="py-28 px-6 sm:px-10 border-b border-border relative overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-10 border-b border-border relative overflow-hidden"
     >
       <div className="absolute top-6 right-0 watermark-text opacity-40 select-none">
         BIOGRAPHY
@@ -113,7 +113,7 @@ export default function About() {
           {/* Main Dossier (8 cols) - Flies in from Left */}
           <div
             ref={mainCardRef}
-            className="lg:col-span-8 matte-panel p-8 sm:p-10 flex flex-col gap-6 text-left will-change-transform contact-card-hover"
+            className="lg:col-span-8 matte-panel p-6 sm:p-10 flex flex-col gap-5 sm:gap-6 text-left will-change-transform contact-card-hover"
           >
             <div className="flex items-center justify-between pb-4 border-b border-border font-mono text-xs text-txt-muted">
               <span>Core Philosophy & Objectives</span>

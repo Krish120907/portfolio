@@ -66,7 +66,7 @@ export default function Projects() {
     <section
       id="projects"
       ref={containerRef}
-      className="py-28 px-6 sm:px-10 border-b border-border relative overflow-hidden"
+      className="py-20 sm:py-28 px-4 sm:px-10 border-b border-border relative overflow-hidden"
     >
       <div className="absolute top-6 right-0 watermark-text opacity-30 select-none">
         PROJECTS

@@ -24,26 +24,26 @@ export default function ProjectCarousel() {
 
   return (
     <div
-      className="matte-panel p-6 sm:p-10 relative overflow-hidden border-l-4 border-l-cobalt"
+      className="matte-panel p-5 sm:p-10 relative overflow-hidden border-l-4 border-l-cobalt"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Index Tab Row */}
-      <div className="flex flex-wrap items-center justify-between pb-6 mb-8 border-b border-border gap-4">
+      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between pb-5 sm:pb-6 mb-6 sm:mb-8 border-b border-border gap-3 sm:gap-4">
         <div className="flex items-center gap-2.5">
-          <Layers className="w-4 h-4 text-cobalt" />
+          <Layers className="w-4 h-4 text-cobalt flex-shrink-0" />
           <span className="font-mono text-xs uppercase tracking-wider text-txt-primary font-bold">
             Curated Highlights (0{activeIndex + 1} of 0{count})
           </span>
         </div>
 
         {/* Rounded Navigation Selector with Cobalt & Rust distinction */}
-        <div className="flex items-center gap-2 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] sm:text-xs">
           {pinnedProjects.map((p, idx) => (
             <button
               key={p.name}
               onClick={() => setActiveIndex(idx)}
-              className={`px-3.5 py-1.5 rounded-full border transition-all ${
+              className={`px-3 sm:px-3.5 py-1.5 rounded-full border transition-all ${
                 activeIndex === idx
                   ? 'border-cobalt bg-cobalt text-white font-bold scale-105 shadow-[0_4px_12px_rgba(58,134,200,0.35)]'
                   : 'border-border text-txt-muted hover:text-txt-primary hover:border-cobalt/50'

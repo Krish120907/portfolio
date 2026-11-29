@@ -5,26 +5,30 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Matte dark background hierarchy
-        canvas: '#0f1013',      // deep matte obsidian
-        panel: '#16181d',       // solid matte slate-black
-        surface: '#1e2128',     // elevated matte graphite
-        border: '#2a2e39',      // refined subtle border
-        'border-active': '#444a5b',
+        // Winter night dark background hierarchy
+        canvas: '#090d18',      // deep midnight navy
+        panel: '#0f1526',       // dark navy panel
+        surface: '#162038',     // elevated navy graphite
+        border: '#1e2d4a',      // refined subtle winter border
+        'border-active': '#2e4570',
 
-        // Solid matte accents - strictly no neon, no glassy sheen
-        rust: '#d96846',        // matte terra cotta / rust (Warm focal)
-        clay: '#c85a32',        // deep clay
-        cobalt: '#3a86c8',      // matte vivid cobalt / cerulean blue (Prominent Triadic Counter-Highlight)
+        // Accents — kept warm but set against icy backdrop
+        rust: '#d96846',
+        clay: '#c85a32',
+        cobalt: '#3a86c8',
         'cobalt-deep': '#2a6496',
-        sage: '#78927a',        // matte muted sage / moss green (Subtle supporting)
-        ochre: '#d4a359',       // matte warm ochre / mustard (Warm secondary)
-        slate: '#60728c',       // matte dusk steel blue
+        sage: '#78927a',
+        ochre: '#d4a359',
+        slate: '#60728c',
+
+        // Icy highlight colours
+        frost: '#c8deff',       // soft ice blue-white
+        'ice-dim': '#7aa8d8',   // muted icy blue
 
         // High contrast editorial text
-        'txt-primary': '#f1f2f6',
-        'txt-secondary': '#a0a6b5',
-        'txt-muted': '#686e7e',
+        'txt-primary': '#eef2ff',
+        'txt-secondary': '#8ea6c8',
+        'txt-muted': '#4d6480',
       },
       fontFamily: {
         sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],

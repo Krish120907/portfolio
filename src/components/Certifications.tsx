@@ -66,7 +66,7 @@ export default function Certifications() {
   return (
     <section
       ref={containerRef}
-      className="py-24 px-6 sm:px-10 border-b border-border relative overflow-hidden"
+      className="py-16 sm:py-24 px-4 sm:px-10 border-b border-border relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto relative z-10 text-left">
         <div className="flex items-center gap-3 font-mono text-xs text-rust mb-3">

@@ -32,7 +32,7 @@ export default function Navbar() {
           : 'bg-transparent py-6'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-10 flex items-center justify-between">
         {/* Monogram branding with prominent cobalt focus ring */}
         <a href="#hero" className="flex items-center gap-3 group">
           <div className="w-10 h-10 bg-panel border border-border rounded-xl group-hover:border-cobalt flex items-center justify-center transition-all group-hover:scale-105 group-hover:shadow-[0_0_15px_rgba(58,134,200,0.25)]">
@@ -111,22 +111,31 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-panel border-b border-border px-6 py-6 rounded-b-2xl flex flex-col gap-4">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={() => setMobileOpen(false)}
-              className="font-mono text-sm text-txt-secondary hover:text-cobalt tracking-wider py-1.5 border-b border-border/50"
-            >
-              {item.label}
-            </a>
-          ))}
-          <div className="flex gap-4 pt-3 font-mono text-xs">
-            <a href="https://github.com/Krish120907" target="_blank" rel="noopener noreferrer" className="text-rust flex items-center gap-1.5">
+        <div className="lg:hidden bg-panel/95 backdrop-blur-xl border-b border-border px-5 py-5 rounded-b-2xl flex flex-col gap-2 shadow-2xl">
+          {NAV_ITEMS.map((item) => {
+            const id = item.href.replace('#', '')
+            const isActive = activeSection === id
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className={`font-mono text-sm tracking-wider py-2.5 px-3 rounded-xl border-b border-border/30 last:border-none transition-colors flex items-center justify-between ${
+                  isActive
+                    ? 'text-cobalt bg-cobalt/10 font-bold'
+                    : 'text-txt-secondary hover:text-cobalt hover:bg-surface/50'
+                }`}
+              >
+                <span>{item.label}</span>
+                {isActive && <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />}
+              </a>
+            )
+          })}
+          <div className="flex gap-4 pt-3 mt-1 border-t border-border/50 font-mono text-xs px-3">
+            <a href="https://github.com/Krish120907" target="_blank" rel="noopener noreferrer" className="text-rust flex items-center gap-1.5 py-1">
               <GithubIcon className="w-4 h-4" /> GitHub <ArrowUpRight className="w-3 h-3" />
             </a>
-            <a href="https://www.linkedin.com/in/krish-satyprakash-maurya/" target="_blank" rel="noopener noreferrer" className="text-cobalt flex items-center gap-1.5">
+            <a href="https://www.linkedin.com/in/krish-satyprakash-maurya/" target="_blank" rel="noopener noreferrer" className="text-cobalt flex items-center gap-1.5 py-1">
               <LinkedinIcon className="w-4 h-4" /> LinkedIn <ArrowUpRight className="w-3 h-3" />
             </a>
           </div>

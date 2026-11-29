@@ -8,6 +8,10 @@ export default function MorphBackground() {
   const blobAccentRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    // Skip expensive mouse parallax on touch-only devices
+    const isTouch = window.matchMedia('(hover: none)').matches
+    if (isTouch) return
+
     let mouseX = window.innerWidth / 2
     let mouseY = window.innerHeight / 2
     let currentX = mouseX
@@ -20,21 +24,20 @@ export default function MorphBackground() {
     }
 
     const animate = () => {
-      // Faster lerp for more responsive feel
       currentX += (mouseX - currentX) * 0.07
       currentY += (mouseY - currentY) * 0.07
 
       if (blob1Ref.current) {
-        blob1Ref.current.style.transform = `translate3d(${currentX * 0.1}px, ${currentY * 0.1}px, 0)`
+        blob1Ref.current.style.transform = `translate3d(${currentX * 0.08}px, ${currentY * 0.08}px, 0)`
       }
       if (blob2Ref.current) {
-        blob2Ref.current.style.transform = `translate3d(${-currentX * 0.07}px, ${-currentY * 0.07}px, 0)`
+        blob2Ref.current.style.transform = `translate3d(${-currentX * 0.06}px, ${-currentY * 0.06}px, 0)`
       }
       if (blob3Ref.current) {
-        blob3Ref.current.style.transform = `translate3d(${currentY * 0.08}px, ${-currentX * 0.08}px, 0)`
+        blob3Ref.current.style.transform = `translate3d(${currentY * 0.07}px, ${-currentX * 0.07}px, 0)`
       }
       if (blobCobaltRef.current) {
-        blobCobaltRef.current.style.transform = `translate3d(${-currentY * 0.09}px, ${currentX * 0.09}px, 0)`
+        blobCobaltRef.current.style.transform = `translate3d(${-currentY * 0.08}px, ${currentX * 0.08}px, 0)`
       }
       if (blobAccentRef.current) {
         blobAccentRef.current.style.transform = `translate3d(${currentX * 0.05}px, ${-currentY * 0.05}px, 0)`
@@ -54,61 +57,67 @@ export default function MorphBackground() {
 
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-      {/* Morphing Organic Blob 1 — Terra Cotta / Rust — top left */}
+      {/* Subtle Arctic Night Sky Gradient */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse at 50% 0%, rgba(28, 48, 92, 0.35) 0%, rgba(9, 13, 24, 0.95) 75%)',
+        }}
+      />
+
+      {/* Aurora Borealis Ice Blue Blob — top left */}
       <div
         ref={blob1Ref}
-        className="absolute top-[5%] left-[2%] w-[520px] h-[520px] will-change-transform animate-morph-slow"
+        className="absolute top-[4%] left-[2%] w-[320px] sm:w-[520px] h-[320px] sm:h-[520px] will-change-transform animate-morph-slow"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(217,104,70,0.12) 0%, rgba(217,104,70,0.04) 55%, transparent 75%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(168,208,255,0.12) 0%, rgba(58,134,200,0.04) 55%, transparent 75%)',
           filter: 'blur(80px)',
         }}
       />
 
-      {/* Prominent Cobalt Blob — mid right */}
+      {/* Prominent Cobalt Moonlight Blob — mid right */}
       <div
         ref={blobCobaltRef}
-        className="absolute top-[20%] right-[15%] w-[560px] h-[560px] will-change-transform animate-morph-fast"
+        className="absolute top-[18%] right-[10%] w-[340px] sm:w-[560px] h-[340px] sm:h-[560px] will-change-transform animate-morph-fast"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(58,134,200,0.13) 0%, rgba(58,134,200,0.05) 55%, transparent 75%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(58,134,200,0.16) 0%, rgba(58,134,200,0.05) 55%, transparent 75%)',
           filter: 'blur(90px)',
         }}
       />
 
-      {/* Ochre Blob — lower right */}
+      {/* Aurora Teal / Glacier Blob — lower right */}
       <div
         ref={blob2Ref}
-        className="absolute top-[58%] right-[3%] w-[500px] h-[500px] will-change-transform animate-morph-medium"
+        className="absolute top-[55%] right-[2%] w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] will-change-transform animate-morph-medium"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(212,163,89,0.1) 0%, rgba(212,163,89,0.03) 55%, transparent 75%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(100,190,210,0.10) 0%, rgba(100,190,210,0.03) 55%, transparent 75%)',
           filter: 'blur(100px)',
         }}
       />
 
-      {/* Sage Blob — lower left */}
+      {/* Deep Frost / Sage Aurora — lower left */}
       <div
         ref={blob3Ref}
-        className="absolute bottom-[8%] left-[22%] w-[400px] h-[400px] will-change-transform animate-morph-slow"
+        className="absolute bottom-[8%] left-[15%] w-[260px] sm:w-[400px] h-[260px] sm:h-[400px] will-change-transform animate-morph-slow"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(120,146,122,0.09) 0%, rgba(120,146,122,0.03) 55%, transparent 75%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(120,165,180,0.09) 0%, rgba(120,165,180,0.03) 55%, transparent 75%)',
           filter: 'blur(90px)',
         }}
       />
 
-      {/* Accent purple-cobalt — center — adds depth */}
+      {/* Soft Indigo Twilight — center */}
       <div
         ref={blobAccentRef}
-        className="absolute top-[40%] left-[40%] w-[320px] h-[320px] will-change-transform animate-morph-medium"
+        className="absolute top-[40%] left-[38%] w-[220px] sm:w-[340px] h-[220px] sm:h-[340px] will-change-transform animate-morph-medium"
         style={{
-          background: 'radial-gradient(ellipse at center, rgba(90,70,180,0.07) 0%, rgba(90,70,180,0.02) 55%, transparent 75%)',
+          background:
+            'radial-gradient(ellipse at center, rgba(90,110,210,0.09) 0%, rgba(90,110,210,0.02) 55%, transparent 75%)',
           filter: 'blur(70px)',
-        }}
-      />
-
-      {/* Static subtle vignette overlay */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background: 'radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.01) 0%, transparent 70%)',
         }}
       />
     </div>
